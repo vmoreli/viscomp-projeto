@@ -42,6 +42,15 @@ const VISUALIZACOES = [
       "com mais de 10 docentes viram círculos.",
     figura: "figuras/q4_visao_geral.png",
   },
+  {
+    id: "q5",
+    arquivo: "vis/q5.html",
+    rotulo: "Q5 · Cursos parecidos",
+    titulo: "Quanto dois cursos têm em comum?",
+    descricao: "Mapa das disciplinas por semelhança de ementa, ligado a uma matriz " +
+      "curso × curso com a fração de obrigatórias que existem no outro curso, pela " +
+      "mesma sigla ou por conteúdo equivalente.",
+  },
 ];
 
 (function () {
