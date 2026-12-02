@@ -31,6 +31,16 @@ const VISUALIZACOES = [
       "cursar, com a sequência mínima de disciplinas até cada uma.",
     figura: "figuras/q3_bcc_scc0270.png",
   },
+  {
+    id: "q4",
+    arquivo: "vis/q4.html",
+    rotulo: "Q4 · Rede de docentes",
+    titulo: "Quem dá aula com quem?",
+    descricao: "Rede de docentes ligados pelas disciplinas que dividem, colorida pelo " +
+      "grupo (iniciais das disciplinas), com filtros de papel e de grupo; disciplinas " +
+      "com mais de 10 docentes viram círculos.",
+    figura: "figuras/q4_visao_geral.png",
+  },
 ];
 
 (function () {
