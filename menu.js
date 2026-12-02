@@ -1,6 +1,7 @@
 // Lista das visualizações do projeto. Para adicionar uma nova, inclua um item aqui
 // e gere a página com scripts/publicar_vis.py. A barra de navegação de todas as
-// páginas e os cartões do index.html são montados a partir desta lista.
+// páginas é montada a partir desta lista, e o painel do index.html (gerado por
+// scripts/gerar_inicio.py) usa o rótulo, o título e o arquivo de cada item.
 const VISUALIZACOES = [
   {
     id: "q1",
@@ -30,6 +31,16 @@ const VISUALIZACOES = [
     descricao: "Para cada curso e semestre, quantas e quais optativas o aluno já pode " +
       "cursar, com a sequência mínima de disciplinas até cada uma.",
     figura: "figuras/q3_bcc_scc0270.png",
+  },
+  {
+    id: "q4",
+    arquivo: "vis/q4.html",
+    rotulo: "Q4 · Rede de docentes",
+    titulo: "Quem dá aula com quem?",
+    descricao: "Rede de docentes ligados pelas disciplinas que dividem, colorida pelo " +
+      "grupo (iniciais das disciplinas), com filtros de papel e de grupo; disciplinas " +
+      "com mais de 10 docentes viram círculos.",
+    figura: "figuras/q4_visao_geral.png",
   },
 ];
 
