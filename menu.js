@@ -1,6 +1,7 @@
 // Lista das visualizações do projeto. Para adicionar uma nova, inclua um item aqui
 // e gere a página com scripts/publicar_vis.py. A barra de navegação de todas as
-// páginas e os cartões do index.html são montados a partir desta lista.
+// páginas é montada a partir desta lista, e o painel do index.html (gerado por
+// scripts/gerar_inicio.py) usa o rótulo, o título e o arquivo de cada item.
 const VISUALIZACOES = [
   {
     id: "q1",
