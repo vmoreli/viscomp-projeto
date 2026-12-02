@@ -71,6 +71,38 @@ rede = {
                for p in sorted(ICMC)},
 }
 
+# ---------- Q5: matriz curso × curso (limiar padrão), com a mesma conta e ordem da página ----------
+q5 = dados_da_pagina("q5")
+idx = {d["s"]: n for n, d in enumerate(q5["disc"])}
+viz = [[] for _ in q5["disc"]]
+for a, b, s in q5["pares"]:
+    if s >= q5["limiar"]:
+        viz[a].append(b)
+        viz[b].append(a)
+
+
+def compartilha(A, B):
+    """Obrigatórias de A que existem em B: pela mesma sigla e pela sigla ou conteúdo equivalente."""
+    tb = set(q5["cursos"][B]["todas"])
+    ob = [s for s in q5["cursos"][A]["ob"] if s in idx]
+    sig = sum(s in tb for s in ob)
+    con = sum(s in tb or any(q5["disc"][e]["s"] in tb for e in viz[idx[s]]) for s in ob)
+    return len(ob), sig, con
+
+
+def em_comum(A, B):
+    (na, _, ca), (nb, _, cb) = compartilha(A, B), compartilha(B, A)
+    return (ca + cb) / (na + nb) if na + nb else 0
+
+
+resto, ordem = q5["ordem"][1:], q5["ordem"][:1]
+while resto:   # cada curso ao lado do mais parecido com o anterior, como na página
+    resto.sort(key=lambda k: -em_comum(ordem[-1], k))
+    ordem.append(resto.pop(0))
+matriz = {"cursos": [q5["cursos"][k]["curto"] for k in ordem],
+          "nomes": [q5["cursos"][k]["nome"] for k in ordem],
+          "celulas": [[None if A == B else compartilha(A, B) for B in ordem] for A in ordem]}
+
 # ---------- números gerais ----------
 kpis = [
     (len(pd.read_csv(DADOS / "disciplinas.csv", usecols=["sigla"])), "disciplinas"),
@@ -80,7 +112,7 @@ kpis = [
 ]
 
 DADOS_INICIO = {"q1": top_q1, "q2": {"horas": horas, "dias": dias, "alunos": alunos},
-                "q3": q3, "q4": rede}
+                "q3": q3, "q4": rede, "q5": matriz}
 
 MODELO = (RAIZ / "scripts" / "inicio_modelo.html").read_text(encoding="utf-8")
 html = (MODELO
@@ -91,3 +123,4 @@ html = (MODELO
 print("gravado: index.html")
 print("Q1 top 5:", [(r["s"], r["curso"], r["adiadas"]) for r in top_q1])
 print("Q4 (ICMC sem isolados):", len(rede["nos"]), "docentes,", len(arestas), "ligações")
+print("Q5 ordem:", matriz["cursos"])

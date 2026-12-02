@@ -76,6 +76,13 @@ __KPIS__
       <p>Docentes dos quatro departamentos do ICMC ligados pelas disciplinas que dividem (sem os isolados).</p>
       <div class="grafico"></div>
     </section>
+    <section class="cartao" data-vis="q5">
+      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
+      <h2></h2>
+      <p>Quantos % das obrigatórias do curso da linha existem no curso da coluna, pela mesma
+        sigla ou por conteúdo equivalente (semelhança de ementa de 0,6 ou mais).</p>
+      <div class="grafico"></div>
+    </section>
   </div>
   <footer>
     Código, dados e notebooks no
@@ -177,6 +184,25 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
          itemclick: false, itemdoubleclick: false, tracegroupgap: 8},
     margin: {l: 6, r: 6, t: 6, b: 6},
     xaxis: {visible: false, fixedrange: true}, yaxis: {visible: false, scaleanchor: "x", fixedrange: true}}, cfg);
+})();
+
+// Q5: matriz curso × curso (linha → coluna), com a mesma escala azul da visualização
+(function () {
+  const M = D.q5, c = M.cursos;
+  const z = M.celulas.map((l) => l.map((v) => (v ? Math.round(100 * v[2] / v[0]) : null)));
+  const txt = z.map((l) => l.map((v) => (v === null ? "" : v + "%")));
+  const dica = M.celulas.map((l, i) => l.map((v, j) => (!v ? "" :
+    `<b>${c[i]} → ${c[j]}: ${Math.round(100 * v[2] / v[0])}%</b><br>${v[2]} das ${v[0]} obrigatórias de ` +
+    `${esc(M.nomes[i])}<br>existem em ${esc(M.nomes[j])}<br>(só pela sigla: ${Math.round(100 * v[1] / v[0])}%)`)));
+  const shapes = c.map((_, i) => ({type: "rect", layer: "below", x0: i - 0.5, x1: i + 0.5, y0: i - 0.5, y1: i + 0.5,
+    fillcolor: "#efeee8", line: {width: 0}}));
+  Plotly.newPlot(graficos.q5, [{type: "heatmap", z, x: c, y: c, text: txt, texttemplate: "%{text}",
+    textfont: {size: estreito ? 9 : 11}, customdata: dica, hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
+    zmin: 0, zmax: 100, xgap: 2, ygap: 2, hoverongaps: false, showscale: false,
+    colorscale: [[0, "#eef3fa"], [0.5, "#6aa1d8"], [1, "#08306b"]]}],
+    {...base, shapes, margin: {l: 6, r: 6, t: 6, b: 6},
+     xaxis: {side: "top", tickangle: estreito ? -45 : 0, tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true},
+     yaxis: {autorange: "reversed", tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true}}, cfg);
 })();
 
 Object.entries(graficos).forEach(([id, el]) => el.on("plotly_click", ir(id)));
