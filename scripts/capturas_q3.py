@@ -3,6 +3,7 @@ Chromium: pip install playwright; python -m playwright install chromium).
 
 Uso, a partir da raiz do repositório: python scripts/capturas_q3.py .
 """
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -20,6 +21,9 @@ CAPTURAS = [
 with sync_playwright() as p:
     nav = p.chromium.launch()
     pag = nav.new_page(viewport={"width": 1300, "height": 1000}, device_scale_factor=2)
+    if os.environ.get("PLOTLY_JS"):   # sem internet: cópia local do plotly.min.js 2.35.2
+        pag.route("**/plotly.min.js", lambda r: r.fulfill(path=os.environ["PLOTLY_JS"],
+                                                          content_type="application/javascript"))
     pag.goto(url, wait_until="networkidle")
     if not pag.evaluate("typeof Plotly !== 'undefined'"):
         print("ERRO: plotly.js não carregou do CDN")
@@ -35,5 +39,5 @@ with sync_playwright() as p:
         pag.mouse.move(0, 0)
         pag.wait_for_timeout(500)
         print(arquivo, "|", pag.text_content(".resumo"))
-        pag.locator("div:has(> .ctl)").first.screenshot(path=str(saida / arquivo))
+        pag.locator("main").screenshot(path=str(saida / arquivo))
     nav.close()

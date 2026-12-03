@@ -60,15 +60,18 @@ const VISUALIZACOES = [
   const url = (caminho) => new URL(caminho, base).href;
 
   const css = `
-    .menu-vis { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap;
-      align-items: center; gap: 6px 20px; padding: 10px 16px; background: #fcfcfb;
+    /* sem barras de rolagem em nenhuma página: o conteúdo é feito para caber na tela */
+    html, body, * { scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; }
+    .menu-vis { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; flex: none;
+      align-items: center; gap: 6px 20px; padding: 7px 16px; background: #fcfcfb;
       border-bottom: 1px solid #e1e0d9; font: 14px Inter, Arial, sans-serif; }
     .menu-vis a { color: #52514e; text-decoration: none; }
     .menu-vis .marca { font-weight: 600; color: #0b0b0b; }
     .menu-vis nav { display: flex; flex-wrap: wrap; gap: 4px; }
     .menu-vis nav a { padding: 4px 10px; border-radius: 4px; }
     .menu-vis nav a:hover { background: #efeee8; color: #0b0b0b; }
-    .menu-vis nav a[aria-current="page"] { background: #2a78d6; color: white; }`;
+    .menu-vis nav a[aria-current="page"] { background: #1094AB; color: white; }`;
 
   function barra() {
     const estilo = document.createElement("style");

@@ -2,7 +2,7 @@
 
 Projeto da disciplina SCC0252 (Visualização Computacional, ICMC-USP, 2026/2). Ele trata a grade curricular dos cursos do ICMC como uma rede de pré-requisitos, com dados do JúpiterWeb coletados em 31/10/2026.
 
-**Autores:** Letícia Raddatz Jönck, Rodrigo Li e Victor Moreli dos Santos
+**Autores:** Letícia Raddatz Jönck, Rodrigo Li Chumpitaz e Victor Moreli dos Santos
 **Professor:** Jean R. Ponciano
 
 ## Links
@@ -40,6 +40,7 @@ O site tem uma página inicial (`index.html`), que é um painel com um gráfico-
 1. Rode o notebook que gera o HTML da visualização (ex.: `notebooks/q1_interativo.html`).
 2. Na raiz do repositório, gere a página:
    `python scripts/publicar_vis.py notebooks/q1_interativo.html q1 "Grade do ICMC como rede: Q1"`
+   O modelo da página faz a visualização caber na tela, sem barra de rolagem: título, filtros e instruções vão para uma faixa no alto e os gráficos ocupam o resto da altura (a altura fixa do notebook só vale no Jupyter/Colab). Para aplicar de novo o modelo sem rodar o notebook, use a própria página como origem: `python scripts/publicar_vis.py vis/q1.html q1 "Grade do ICMC como rede: Q1"`.
 3. Se a visualização for nova, adicione um item em `VISUALIZACOES` no `menu.js` (id, arquivo, rótulo, título, descrição e, se houver, uma figura).
 4. Atualize o painel da página inicial: `python scripts/gerar_inicio.py`. Ele lê os dados embutidos em `vis/q1.html`, `vis/q2.html` e `vis/q4.html` e as tabelas de `dados/processado`, e grava o `index.html` a partir de `scripts/inicio_modelo.html` (edite o modelo, não o `index.html`).
 5. Faça commit e push; o GitHub Pages atualiza sozinho.

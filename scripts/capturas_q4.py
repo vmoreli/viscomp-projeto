@@ -41,5 +41,5 @@ with sync_playwright() as p:
         pag.mouse.move(0, 0)
         pag.wait_for_timeout(600)
         print(arquivo, "|", pag.text_content(".resumo"))
-        pag.locator("div:has(> .ctl)").first.screenshot(path=str(saida / arquivo))
+        pag.locator("main").screenshot(path=str(saida / arquivo))
     nav.close()

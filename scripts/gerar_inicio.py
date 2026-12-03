@@ -63,9 +63,17 @@ conj = set(nos)
 arestas = [[a, b, len(ss)] for a, b, ss in q4["arestas"] if a in conj and b in conj]
 com_aresta = {a for a, b, _ in arestas} | {b for a, b, _ in arestas}
 grupos = {g["p"]: g for g in q4["grupos"]}
+# No painel, o recorte do ICMC é girado para ficar mais largo que alto (o mosaico é
+# largo); a visualização completa mantém a orientação original.
+import numpy as np
+ids_rede = [i for i in nos if i in com_aresta]
+XY = np.array([[q4["nos"][i]["x"], q4["nos"][i]["y"]] for i in ids_rede], float)
+XY -= XY.mean(0)
+_, _, Vt = np.linalg.svd(XY, full_matrices=False)
+XY = XY @ Vt.T
 rede = {
-    "nos": [{"i": i, "n": q4["nos"][i]["n"], "g": q4["nos"][i]["g"], "x": q4["nos"][i]["x"],
-             "y": q4["nos"][i]["y"], "k": len(q4["nos"][i]["c"])} for i in nos if i in com_aresta],
+    "nos": [{"i": i, "n": q4["nos"][i]["n"], "g": q4["nos"][i]["g"], "x": round(float(x), 1),
+             "y": round(float(y), 1), "k": len(q4["nos"][i]["c"])} for i, (x, y) in zip(ids_rede, XY)],
     "arestas": arestas,
     "grupos": {p: {"cor": grupos[p]["cor"], "forma": grupos[p]["forma"], "nome": grupos[p]["nome"]}
                for p in sorted(ICMC)},

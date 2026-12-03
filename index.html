@@ -7,83 +7,87 @@
 <!-- Gerado por scripts/gerar_inicio.py a partir de scripts/inicio_modelo.html; não edite à mão. -->
 <script src="menu.js" data-atual="inicio"></script>
 <style>
-  body { margin: 0; background: #fcfcfb; color: #52514e; font: 15px/1.5 Inter, Arial, sans-serif; }
-  main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 40px; }
-  h1 { margin: 0 0 6px; font-size: 26px; color: #0b0b0b; }
-  .intro { margin: 0 0 4px; max-width: 820px; }
-  .autores { margin: 0 0 18px; font-size: 13px; color: #898781; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi { background: white; border: 1px solid #e1e0d9; border-radius: 6px; padding: 10px 14px; }
-  .kpi b { display: block; font-size: 24px; color: #0b0b0b; line-height: 1.2; }
-  .kpi span { font-size: 13px; }
-  .painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
-  .cartao { background: white; border: 1px solid #e1e0d9; border-radius: 6px; padding: 12px 14px 6px;
-            display: flex; flex-direction: column; min-width: 0; }
-  .cartao:hover { border-color: #2a78d6; }
-  .topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .rotulo { font-size: 12px; font-weight: 600; color: #2a78d6; }
-  .topo a { font-size: 13px; color: #2a78d6; text-decoration: none; white-space: nowrap; }
-  .topo a:hover { text-decoration: underline; }
-  .cartao h2 { margin: 2px 0 2px; font-size: 16px; color: #0b0b0b; }
-  .cartao p { margin: 0 0 4px; font-size: 13px; }
-  .grafico { width: 100%; height: 300px; }
-  @media (max-width: 559px) { [data-vis=q4] .grafico { height: 380px; } }
-  .grafico .nsewdrag, .grafico .bars path, .grafico .point { cursor: pointer; }
-  .leg { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; white-space: nowrap; }
-  .leg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
-  footer { margin-top: 28px; font-size: 13px; color: #898781; }
-  footer a { color: #2a78d6; }
+  /* Painel de uma tela só: cabeçalho, números gerais e cinco gráficos em grade, sem rolagem. */
+  html, body { height: 100%; }
+  body { margin: 0; background: #f1f0ec; color: #52514e; font: 13px/1.4 Inter, Arial, sans-serif;
+         display: flex; flex-direction: column; }
+  main { flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 10px 12px 6px;
+         display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+  .topo { display: flex; gap: 16px; align-items: stretch; }
+  .apresentacao { flex: 1 1 auto; min-width: 0; background: white; border: 1px solid #e1e0d9; padding: 8px 14px; }
+  h1 { margin: 0 0 2px; font-size: 19px; color: #0b0b0b; }
+  .intro { margin: 0; font-size: 12.5px; }
+  .autores { margin: 3px 0 0; font-size: 11.5px; color: #898781; }
+  .kpis { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 118px); gap: 8px; }
+  .kpi { background: white; border: 1px solid #e1e0d9; padding: 8px 10px; display: flex; flex-direction: column;
+         justify-content: center; }
+  .kpi b { font-size: 24px; color: #0b0b0b; line-height: 1.1; font-weight: 600; }
+  .kpi span { font-size: 11.5px; }
+  .grade { display: grid; min-height: 0; gap: 10px;
+           grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .tile { background: white; border: 1px solid #e1e0d9; padding: 7px 10px 4px; display: flex; flex-direction: column;
+          min-width: 0; min-height: 0; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+  .tile:hover, .tile:focus-visible { border-color: #1094AB; box-shadow: 0 0 0 1px #1094AB; outline: none; }
+  .tile h2 { margin: 0; font-size: 13px; font-weight: 600; color: #0b0b0b; white-space: nowrap; overflow: hidden;
+             text-overflow: ellipsis; }
+  .tile h2 small { font-weight: 400; color: #898781; }
+  .tile .grafico { flex: 1 1 0; min-height: 0; overflow: hidden; }
+  /* a série de horários é o gráfico maior; os outros dividem o resto */
+  .tile[data-vis=q2] { grid-column: 1 / span 4; grid-row: 1; }
+  .tile[data-vis=q1] { grid-column: 5 / span 2; grid-row: 1; }
+  .tile[data-vis=q3] { grid-column: 1 / span 2; grid-row: 2; }
+  .tile[data-vis=q4] { grid-column: 3 / span 2; grid-row: 2; }
+  .tile[data-vis=q5] { grid-column: 5 / span 2; grid-row: 2; }
+  footer { font-size: 11.5px; color: #898781; }
+  footer a { color: #1094AB; }
+  @media (max-width: 900px), (max-height: 540px) {
+    main { display: block; }
+    .topo { flex-direction: column; margin-bottom: 10px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grade { display: flex; flex-direction: column; }
+    .tile .grafico { flex: none; height: 300px; }
+    footer { margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Grade do ICMC como rede</h1>
-  <p class="intro">A grade curricular dos cursos do ICMC-USP vista como uma rede de
-    pré-requisitos, turmas e docentes, com dados do JúpiterWeb coletados em 31/10/2026.
-    Cada painel abaixo resume uma visualização: passe o mouse para ver os valores e
-    clique para abrir a visualização completa.</p>
-  <p class="autores">SCC0252 Visualização Computacional (2026/2) · Letícia Raddatz Jönck,
-    Rodrigo Li e Victor Moreli dos Santos · Prof. Jean R. Ponciano</p>
-  <div class="kpis">
+  <div class="topo">
+    <section class="apresentacao">
+      <h1>Grade do ICMC como rede</h1>
+      <p class="intro">A grade curricular dos cursos do ICMC-USP vista como uma rede de
+        pré-requisitos, turmas e docentes, com dados do JúpiterWeb coletados em 31/10/2026.
+        Cada painel abaixo resume uma visualização: passe o mouse para ver os valores e
+        clique para abrir a visualização completa.</p>
+      <p class="autores">SCC0252 Visualização Computacional (2026/2) · Letícia Raddatz Jönck,
+        Rodrigo Li Chumpitaz e Victor Moreli dos Santos · Prof. Jean R. Ponciano</p>
+    </section>
+    <div class="kpis">
     <div class="kpi"><b>629</b><span>disciplinas</span></div>
     <div class="kpi"><b>1.201</b><span>relações de requisito</span></div>
     <div class="kpi"><b>423</b><span>turmas em 2026/2</span></div>
     <div class="kpi"><b>349</b><span>docentes</span></div>
+    </div>
   </div>
-  <div class="painel">
-    <section class="cartao" data-vis="q1">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>As 5 reprovações que mais adiam disciplinas nos cursos da turma (oferta anual,
-        reprovação forte). <span class="leg"><i style="background:#2a78d6"></i>a formatura também atrasa</span></p>
+  <div class="grade">
+    <section class="tile" data-vis="q1" tabindex="0">
+      <h2>Reprovações que mais adiam disciplinas <small>· turquesa: atrasa a formatura</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q2">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Alunos em aula em cada hora do dia, em média nos seis dias de aula (segunda a sábado),
-        somando os matriculados de todas as turmas de 2026/2.</p>
+    <section class="tile" data-vis="q2" tabindex="0">
+      <h2>Alunos em aula por hora do dia <small>· média de segunda a sábado</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q3">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Disciplinas na grade de cada curso.
-        <span class="leg"><i style="background:#2a78d6"></i>obrigatórias</span>
-        <span class="leg"><i style="background:#a5c8f0"></i>optativas (eletivas e livres)</span></p>
+    <section class="tile" data-vis="q3" tabindex="0">
+      <h2>Obrigatórias e optativas na grade de cada curso</h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q4">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Docentes dos quatro departamentos do ICMC ligados pelas disciplinas que dividem (sem os isolados).</p>
+    <section class="tile" data-vis="q4" tabindex="0">
+      <h2>Rede de docentes do ICMC <small>· ligados por disciplinas em comum</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q5">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Quantos % das obrigatórias do curso da linha existem no curso da coluna, pela mesma
-        sigla ou por conteúdo equivalente (semelhança de ementa de 0,6 ou mais).</p>
+    <section class="tile" data-vis="q5" tabindex="0">
+      <h2>Obrigatórias em comum entre cursos <small>· % da linha na coluna</small></h2>
       <div class="grafico"></div>
     </section>
   </div>
@@ -95,46 +99,45 @@
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <script>
 (function () {
-const D = {"q1": [{"s": "SSC0501", "nome": "Introdução à Ciência de Computação I", "sem": 1, "curso": "Sistemas de Informação", "adiadas": 21, "formatura": 0}, {"s": "SCC0502", "nome": "Algoritmos e Estruturas de Dados I", "sem": 2, "curso": "Sistemas de Informação", "adiadas": 17, "formatura": 0}, {"s": "SCC0202", "nome": "Algoritmos e Estruturas de Dados I", "sem": 2, "curso": "BCC", "adiadas": 13, "formatura": 0}, {"s": "SEL0637", "nome": "Circuitos Elétricos Lineares em Corrente Contínua", "sem": 2, "curso": "Eng. de Computação", "adiadas": 9, "formatura": 1}, {"s": "SCC0504", "nome": "Programação Orientada a Objetos", "sem": 3, "curso": "Sistemas de Informação", "adiadas": 9, "formatura": 0}], "q2": {"horas": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], "alunos": [[62, 1584, 1584, 1383, 1383, 0, 105, 1066, 1075, 992, 948, 139, 566, 566, 480, 480], [0, 1018, 1018, 1305, 1305, 0, 174, 1139, 1139, 791, 682, 49, 619, 619, 395, 395], [0, 1529, 1529, 1640, 1640, 0, 116, 963, 928, 901, 864, 177, 362, 362, 347, 347], [58, 873, 911, 1506, 1015, 0, 229, 1261, 1261, 779, 634, 51, 426, 426, 451, 451], [0, 759, 759, 1127, 1127, 0, 151, 703, 703, 386, 197, 0, 374, 374, 225, 169], [0, 33, 33, 25, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}, "q3": {"cursos": ["Estatística e C. de Dados", "Matemática (lic.)", "Sistemas de Informação", "Mat. Aplicada e Comp. Científica", "Matemática (bach.)", "Ciência de Dados", "BCC", "Eng. de Computação"], "ob": [32, 32, 43, 30, 26, 30, 45, 63], "op": [45, 51, 40, 56, 61, 78, 95, 145]}, "q4": {"nos": [{"i": 1, "n": "Adenilso da Silva Simão", "g": "SSC", "x": -118.6, "y": 44.3, "k": 7}, {"i": 4, "n": "Adriano Kamimura Suzuki", "g": "SME", "x": 187.6, "y": 83.5, "k": 4}, {"i": 6, "n": "Afonso Paiva Neto", "g": "SME", "x": 194.8, "y": 219.4, "k": 1}, {"i": 7, "n": "Agma Juci Machado Traina", "g": "SCC", "x": 9.1, "y": 114.5, "k": 3}, {"i": 15, "n": "Alex Freitas de Campos", "g": "SMA", "x": 194.1, "y": 312.0, "k": 1}, {"i": 16, "n": "Alexandre Cláudio Botazzo Delbem", "g": "SSC", "x": -38.4, "y": -22.9, "k": 35}, {"i": 17, "n": "Alneu de Andrade Lopes", "g": "SCC", "x": -119.6, "y": 231.5, "k": 2}, {"i": 20, "n": "Ana Carolina Faustino", "g": "SMA", "x": 278.1, "y": -14.8, "k": 4}, {"i": 21, "n": "Ana Claudia Nabarro", "g": "SMA", "x": 277.5, "y": -72.3, "k": 1}, {"i": 23, "n": "Andre Luis dos Santos Duarte da Silva", "g": "SMA", "x": 258.2, "y": -43.4, "k": 1}, {"i": 25, "n": "André Carlos Ponce de Leon Ferreira de Carvalho", "g": "SME", "x": 208.8, "y": -6.2, "k": 4}, {"i": 29, "n": "Antonio Castelo Filho", "g": "SME", "x": 275.4, "y": 85.5, "k": 2}, {"i": 41, "n": "Bruna Carolina Rodrigues da Cunha", "g": "SCC", "x": 20.8, "y": 265.3, "k": 2}, {"i": 42, "n": "Caetano Traina Junior", "g": "SCC", "x": 15.9, "y": 150.1, "k": 6}, {"i": 45, "n": "Carlos Alberto Maquera Apaza", "g": "SMA", "x": 276.5, "y": -148.2, "k": 1}, {"i": 51, "n": "Cibele Maria Russo", "g": "SME", "x": 136.5, "y": -44.3, "k": 21}, {"i": 54, "n": "Cláudio Fabiano Motta Toledo", "g": "SSC", "x": -57.0, "y": -77.5, "k": 3}, {"i": 56, "n": "Cristina Dutra de Aguiar", "g": "SCC", "x": 30.8, "y": 181.5, "k": 5}, {"i": 59, "n": "Daiane de Souza Santos", "g": "SME", "x": 74.0, "y": -103.8, "k": 2}, {"i": 64, "n": "Daniel Smania Brandão", "g": "SMA", "x": 327.5, "y": -137.4, "k": 15}, {"i": 66, "n": "Danilo Hernane Spatti", "g": "SSC", "x": -109.2, "y": 3.1, "k": 16}, {"i": 69, "n": "Denis Fernando Wolf", "g": "SSC", "x": -12.9, "y": 63.6, "k": 4}, {"i": 70, "n": "Denner Dias Barros", "g": "SMA", "x": 229.8, "y": -82.3, "k": 5}, {"i": 72, "n": "Diego Furtado Silva", "g": "SCC", "x": -106.1, "y": 289.2, "k": 5}, {"i": 73, "n": "Diego Raphael Amancio", "g": "SCC", "x": -84.5, "y": 133.0, "k": 3}, {"i": 74, "n": "Dilvan de Abreu Moreira", "g": "SCC", "x": -84.9, "y": 233.9, "k": 3}, {"i": 76, "n": "Ederson Moreira dos Santos", "g": "SMA", "x": 129.7, "y": -154.3, "k": 1}, {"i": 81, "n": "Eduardo Fontoura Costa", "g": "SME", "x": 87.9, "y": -22.8, "k": 4}, {"i": 82, "n": "Eduardo do Valle Simões", "g": "SSC", "x": 3.8, "y": -55.7, "k": 4}, {"i": 83, "n": "Eeltje Cornelis Nijholt", "g": "SME", "x": 134.6, "y": 173.3, "k": 2}, {"i": 84, "n": "Elaine Parros Machado de Sousa", "g": "SCC", "x": -13.1, "y": 168.1, "k": 5}, {"i": 85, "n": "Elias Salomão Helou Neto", "g": "SME", "x": 47.2, "y": -60.7, "k": 6}, {"i": 86, "n": "Elisa Yumi Nakagawa", "g": "SSC", "x": -151.9, "y": 31.3, "k": 6}, {"i": 87, "n": "Ellen Francine Barbosa", "g": "SSC", "x": -172.6, "y": -77.1, "k": 23}, {"i": 92, "n": "Eugenio Tommaso Massa", "g": "SMA", "x": 182.2, "y": -249.8, "k": 1}, {"i": 102, "n": "Fernando Manfio", "g": "SMA", "x": 157.3, "y": -175.5, "k": 2}, {"i": 103, "n": "Fernando Santos Osório", "g": "SSC", "x": -100.7, "y": -68.3, "k": 14}, {"i": 104, "n": "Francisco Aparecido Rodrigues", "g": "SME", "x": 87.6, "y": 11.7, "k": 6}, {"i": 105, "n": "Francisco José Monaco", "g": "SSC", "x": 8.1, "y": -90.3, "k": 3}, {"i": 108, "n": "Franklina Maria Bragion de Toledo", "g": "SME", "x": 62.6, "y": 149.0, "k": 2}, {"i": 109, "n": "Fábio Manoel França Lobato", "g": "SCC", "x": -56.6, "y": 214.3, "k": 4}, {"i": 110, "n": "Gabriel Cueva Candido Soares de Araujo", "g": "SMA", "x": 298.4, "y": -44.6, "k": 1}, {"i": 111, "n": "Gabriel Ponce", "g": "SMA", "x": 338.3, "y": -59.9, "k": 1}, {"i": 113, "n": "Geovane Augusto Haveroth", "g": "SME", "x": 242.2, "y": 169.0, "k": 1}, {"i": 118, "n": "Guilherme Lima Ferreira da Silva", "g": "SMA", "x": 145.5, "y": -220.6, "k": 1}, {"i": 120, "n": "Gustavo Carlos Buscaglia", "g": "SME", "x": 191.5, "y": 163.7, "k": 13}, {"i": 125, "n": "Hermes Senger", "g": "SSC", "x": -124.2, "y": -130.2, "k": 15}, {"i": 135, "n": "Jean Roberto Ponciano", "g": "SCC", "x": -144.6, "y": 195.9, "k": 3}, {"i": 137, "n": "Jo Ueyama", "g": "SSC", "x": -173.8, "y": 84.6, "k": 2}, {"i": 141, "n": "Jorge Luis Bazán Guzmán", "g": "SME", "x": 133.2, "y": 109.6, "k": 4}, {"i": 146, "n": "José Alberto Cuminato", "g": "SME", "x": 24.1, "y": 77.8, "k": 2}, {"i": 149, "n": "José Fernando Rodrigues Junior", "g": "SCC", "x": -4.8, "y": 219.8, "k": 16}, {"i": 152, "n": "João Luis Garcia Rosa", "g": "SCC", "x": -110.6, "y": 110.9, "k": 1}, {"i": 154, "n": "João do Espírito Santo Batista Neto", "g": "SCC", "x": -96.6, "y": 183.3, "k": 13}, {"i": 156, "n": "Juliana Cobre", "g": "SME", "x": 190.0, "y": 23.2, "k": 4}, {"i": 159, "n": "Júlio Cezar Estrella", "g": "SSC", "x": 19.1, "y": -25.5, "k": 3}, {"i": 160, "n": "Kalinka Regina Lucas Jaquie Castelo Branco", "g": "SSC", "x": -16.3, "y": 28.1, "k": 3}, {"i": 161, "n": "Kamila Rios da Hora Rodrigues", "g": "SCC", "x": -24.9, "y": 267.5, "k": 6}, {"i": 163, "n": "Katiane Silva Conceição", "g": "SME", "x": 154.2, "y": 21.7, "k": 12}, {"i": 166, "n": "Leandro Fiorini Aurichi", "g": "SMA", "x": 271.5, "y": -219.9, "k": 4}, {"i": 167, "n": "Leandro Franco de Souza", "g": "SME", "x": 237.7, "y": 115.0, "k": 5}, {"i": 168, "n": "Leo Sampaio Ferraz Ribeiro", "g": "SCC", "x": -23.3, "y": 136.3, "k": 3}, {"i": 174, "n": "Livia Souza Freire Grion", "g": "SME", "x": 287.8, "y": 150.9, "k": 1}, {"i": 176, "n": "Lucas Pascotti Valem", "g": "SCC", "x": -217.5, "y": -99.7, "k": 3}, {"i": 177, "n": "Lucas Roberto de Lima", "g": "SMA", "x": 160.5, "y": -127.1, "k": 1}, {"i": 181, "n": "Luis Gustavo Nonato", "g": "SME", "x": 15.8, "y": 41.3, "k": 9}, {"i": 189, "n": "Ma To Fu", "g": "SMA", "x": 237.1, "y": -181.5, "k": 13}, {"i": 200, "n": "Marcelo Garcia Manzato", "g": "SCC", "x": -147.1, "y": 65.9, "k": 7}, {"i": 204, "n": "Marcia Cristina Anderson Braz Federson", "g": "SMA", "x": 152.0, "y": 326.5, "k": 1}, {"i": 208, "n": "Marcos Mansano Furlan", "g": "SME", "x": 80.1, "y": 222.9, "k": 1}, {"i": 212, "n": "Maria Cristina Ferreira de Oliveira", "g": "SCC", "x": -162.4, "y": 159.8, "k": 4}, {"i": 213, "n": "Maria Luísa Bambozzi de Oliveira", "g": "SME", "x": 232.6, "y": 205.9, "k": 1}, {"i": 215, "n": "Maria da Graça Campos Pimentel", "g": "SCC", "x": -52.3, "y": 247.0, "k": 10}, {"i": 216, "n": "Mariana Cúri", "g": "SME", "x": 190.6, "y": -36.9, "k": 9}, {"i": 217, "n": "Marina Andretta", "g": "SME", "x": 104.0, "y": -86.3, "k": 5}, {"i": 218, "n": "Marinho Gomes de Andrade Filho", "g": "SME", "x": 122.0, "y": 8.5, "k": 12}, {"i": 224, "n": "Matheus Machado dos Santos", "g": "SSC", "x": -79.4, "y": 98.7, "k": 2}, {"i": 226, "n": "Michela Tuchapesk da Silva", "g": "SMA", "x": 277.3, "y": -107.1, "k": 4}, {"i": 227, "n": "Miguel Vinicius Santini Frasson", "g": "SME", "x": 111.0, "y": 136.9, "k": 2}, {"i": 229, "n": "Mirela Teixeira Cazzolato", "g": "SCC", "x": -176.4, "y": -126.7, "k": 2}, {"i": 230, "n": "Moacir Antonelli Ponti", "g": "SCC", "x": -143.6, "y": 101.2, "k": 6}, {"i": 233, "n": "Márcia Mazzeo Grande", "g": "SSC", "x": -77.5, "y": -108.5, "k": 2}, {"i": 234, "n": "Márcio Eduardo Delamaro", "g": "SSC", "x": -66.2, "y": 48.3, "k": 19}, {"i": 235, "n": "Mário de Castro Andrade Filho", "g": "SME", "x": 188.0, "y": -71.3, "k": 1}, {"i": 238, "n": "Nivaldo de Góes Grulha Junior", "g": "SMA", "x": 189.0, "y": -159.4, "k": 2}, {"i": 239, "n": "Oilson Alberto Gonzatto Junior", "g": "SME", "x": 84.2, "y": -57.4, "k": 2}, {"i": 242, "n": "Oziride Manzoli Neto", "g": "SMA", "x": -85.2, "y": -215.3, "k": 1}, {"i": 245, "n": "Paulo Afonso Faria da Veiga", "g": "SME", "x": 87.3, "y": 111.3, "k": 4}, {"i": 246, "n": "Paulo Leandro Dattori da Silva", "g": "SMA", "x": 191.7, "y": -205.8, "k": 10}, {"i": 247, "n": "Paulo Sergio Lopes de Souza", "g": "SSC", "x": 8.4, "y": 7.4, "k": 4}, {"i": 250, "n": "Pedro Tavares Paes Lopes", "g": "SMA", "x": 181.0, "y": 269.6, "k": 1}, {"i": 256, "n": "Reiko Aoki", "g": "SME", "x": 102.2, "y": 49.8, "k": 2}, {"i": 257, "n": "Renata Cristina Geromel Meneghetti", "g": "SMA", "x": 235.4, "y": -129.9, "k": 10}, {"i": 258, "n": "Renata Pontin de Mattos Fortes", "g": "SCC", "x": -5.1, "y": 302.7, "k": 2}, {"i": 260, "n": "Renato Moraes Silva", "g": "SCC", "x": -53.2, "y": 118.6, "k": 2}, {"i": 264, "n": "Ricardo Cerri", "g": "SCC", "x": -41.0, "y": 305.5, "k": 2}, {"i": 265, "n": "Ricardo Marcondes Marcacini", "g": "SCC", "x": -126.1, "y": 142.1, "k": 5}, {"i": 269, "n": "Roberta Godoi Wik Atique", "g": "SMA", "x": 313.8, "y": -87.0, "k": 1}, {"i": 273, "n": "Robson Leonardo Ferreira Cordeiro", "g": "SCC", "x": 47.0, "y": 212.1, "k": 3}, {"i": 274, "n": "Rodolfo Ipolito Meneguette", "g": "SSC", "x": -109.5, "y": 78.4, "k": 5}, {"i": 279, "n": "Rosana Teresinha Vaccare Braga", "g": "SSC", "x": -148.1, "y": -29.8, "k": 12}, {"i": 280, "n": "Roseli Aparecida Francelin Romero", "g": "SCC", "x": -66.2, "y": 278.6, "k": 8}, {"i": 281, "n": "Rudinei Goularte", "g": "SCC", "x": -55.1, "y": 151.8, "k": 9}, {"i": 282, "n": "Sarita Mazzini Bruschi", "g": "SSC", "x": 53.6, "y": -26.7, "k": 4}, {"i": 287, "n": "Simone do Rocio Senger de Souza", "g": "SSC", "x": -209.1, "y": 25.4, "k": 23}, {"i": 288, "n": "Solange Oliveira Rezende", "g": "SCC", "x": -43.5, "y": 183.4, "k": 12}, {"i": 294, "n": "Thiago Alexandre Salgueiro Pardo", "g": "SCC", "x": -31.8, "y": 92.2, "k": 9}, {"i": 295, "n": "Thomas Kauê Dal'Maso Peron", "g": "SME", "x": 160.0, "y": -92.3, "k": 1}, {"i": 296, "n": "Tiago Pereira da Silva", "g": "SME", "x": 62.3, "y": 79.4, "k": 4}, {"i": 302, "n": "Vanderlei Bonato", "g": "SSC", "x": -22.3, "y": -76.9, "k": 3}, {"i": 306, "n": "Vicente Garibay Cancho", "g": "SME", "x": 224.8, "y": 24.9, "k": 3}, {"i": 308, "n": "Victor Hugo Jorge Pérez", "g": "SMA", "x": 139.1, "y": 281.8, "k": 1}, {"i": 311, "n": "Vinícius Colferai Corrêa Miranda", "g": "SMA", "x": 126.7, "y": -118.8, "k": 1}, {"i": 312, "n": "Wagner Vieira Leite Nunes", "g": "SMA", "x": -76.9, "y": -268.1, "k": 1}, {"i": 313, "n": "Walter Alberto de Siqueira Pedra", "g": "SMA", "x": 194.9, "y": -121.8, "k": 2}, {"i": 315, "n": "Willian Hans Goes Corrêa", "g": "SMA", "x": 324.3, "y": -21.3, "k": 1}, {"i": 348, "n": "Éder Rítis Aragão Costa", "g": "SMA", "x": 229.4, "y": -235.0, "k": 1}], "arestas": [[104, 181, 1], [73, 200, 1], [73, 230, 1], [200, 230, 1], [265, 281, 1], [73, 152, 1], [73, 260, 1], [73, 294, 1], [152, 260, 1], [152, 294, 1], [260, 294, 1], [154, 215, 4], [154, 168, 2], [168, 215, 1], [229, 230, 1], [74, 161, 1], [17, 72, 1], [109, 149, 1], [42, 56, 3], [42, 84, 3], [42, 149, 4], [42, 273, 3], [56, 84, 3], [56, 149, 3], [56, 273, 2], [84, 149, 3], [84, 273, 2], [149, 273, 3], [7, 42, 1], [135, 154, 2], [135, 212, 2], [135, 230, 1], [135, 265, 1], [154, 212, 2], [154, 230, 2], [154, 265, 2], [212, 230, 2], [212, 265, 2], [230, 265, 2], [41, 161, 2], [41, 215, 2], [41, 258, 2], [161, 215, 2], [161, 258, 2], [215, 258, 2], [72, 215, 1], [72, 280, 2], [215, 280, 1], [149, 264, 1], [149, 280, 1], [72, 264, 1], [264, 280, 1], [74, 280, 1], [109, 265, 1], [7, 288, 1], [281, 288, 5], [161, 281, 1], [161, 288, 1], [42, 168, 1], [42, 281, 1], [42, 288, 1], [42, 294, 1], [168, 281, 1], [168, 288, 1], [168, 294, 1], [281, 294, 1], [288, 294, 1], [17, 154, 1], [17, 288, 1], [154, 288, 3], [176, 200, 1], [84, 109, 1], [84, 135, 1], [84, 154, 1], [84, 281, 1], [84, 288, 1], [109, 135, 1], [109, 154, 1], [109, 281, 1], [109, 288, 1], [135, 281, 1], [135, 288, 1], [154, 281, 2], [74, 154, 1], [74, 149, 1], [74, 260, 1], [74, 281, 1], [74, 288, 1], [154, 149, 4], [154, 260, 1], [149, 260, 1], [149, 281, 1], [149, 288, 1], [260, 281, 1], [260, 288, 1], [161, 280, 1], [56, 215, 1], [200, 281, 1], [181, 294, 4], [149, 215, 2], [73, 154, 1], [73, 149, 1], [73, 215, 1], [227, 245, 1], [226, 257, 1], [92, 118, 1], [92, 246, 1], [118, 246, 1], [45, 189, 1], [15, 204, 1], [15, 250, 1], [15, 308, 1], [204, 250, 1], [204, 308, 1], [250, 308, 1], [70, 257, 1], [76, 102, 1], [76, 177, 1], [76, 238, 1], [76, 311, 1], [76, 313, 1], [102, 177, 1], [102, 238, 1], [102, 311, 1], [102, 313, 1], [177, 238, 1], [177, 311, 1], [177, 313, 1], [238, 311, 1], [238, 313, 1], [311, 313, 1], [21, 23, 1], [21, 110, 1], [21, 111, 1], [21, 269, 1], [21, 315, 1], [23, 110, 1], [23, 111, 1], [23, 269, 1], [23, 315, 1], [110, 111, 1], [110, 269, 1], [110, 315, 1], [111, 269, 1], [111, 315, 1], [269, 315, 1], [242, 312, 1], [189, 257, 1], [70, 226, 1], [166, 189, 1], [64, 226, 1], [102, 246, 1], [20, 226, 1], [348, 246, 1], [108, 208, 1], [104, 218, 4], [51, 295, 1], [181, 245, 1], [181, 296, 1], [245, 296, 1], [120, 213, 1], [85, 217, 2], [108, 296, 1], [59, 85, 1], [83, 120, 2], [85, 181, 1], [146, 296, 2], [113, 120, 1], [120, 167, 1], [4, 120, 1], [4, 141, 1], [4, 227, 1], [4, 256, 1], [120, 141, 1], [120, 227, 1], [120, 256, 1], [141, 227, 1], [141, 256, 1], [227, 256, 1], [6, 120, 1], [29, 167, 2], [29, 174, 1], [167, 174, 1], [83, 245, 1], [120, 245, 1], [4, 156, 2], [4, 163, 1], [4, 306, 2], [156, 163, 1], [156, 306, 2], [163, 306, 1], [51, 163, 9], [51, 104, 3], [51, 218, 9], [51, 239, 1], [104, 239, 1], [218, 239, 2], [141, 163, 1], [163, 216, 1], [51, 256, 1], [51, 235, 1], [51, 306, 1], [51, 59, 1], [163, 218, 8], [104, 163, 2], [25, 51, 1], [25, 163, 1], [25, 218, 1], [51, 156, 1], [51, 216, 1], [156, 216, 1], [25, 167, 1], [104, 216, 1], [51, 81, 2], [51, 217, 2], [81, 217, 2], [1, 234, 3], [66, 302, 2], [16, 160, 3], [137, 287, 1], [16, 234, 2], [224, 230, 1], [1, 54, 1], [82, 247, 1], [82, 282, 1], [247, 282, 1], [1, 287, 2], [234, 287, 2], [87, 279, 10], [87, 287, 7], [279, 287, 4], [86, 87, 2], [86, 279, 4], [86, 287, 2], [274, 287, 2], [54, 87, 1], [82, 125, 1], [66, 87, 12], [66, 103, 12], [66, 125, 12], [66, 279, 4], [87, 103, 12], [87, 125, 12], [103, 125, 12], [103, 279, 4], [125, 279, 4], [16, 87, 3], [16, 66, 2], [16, 103, 3], [16, 125, 4], [86, 234, 1], [66, 287, 2], [103, 287, 2], [125, 287, 2], [82, 234, 1], [103, 234, 1], [16, 86, 1], [16, 105, 3], [69, 234, 2], [69, 224, 1], [234, 224, 1], [66, 69, 1], [66, 234, 1], [16, 274, 1], [160, 274, 1], [16, 282, 1], [16, 247, 1], [16, 159, 2], [181, 234, 3], [234, 294, 3], [16, 181, 1], [16, 294, 1], [137, 234, 1], [137, 274, 1], [234, 274, 1], [1, 247, 1], [234, 247, 1], [87, 233, 2], [233, 279, 2]], "grupos": {"SCC": {"cor": "#0072B2", "forma": "circle", "nome": "Ciências de Computação"}, "SMA": {"cor": "#E69F00", "forma": "triangle-up", "nome": "Matemática"}, "SME": {"cor": "#009E73", "forma": "diamond", "nome": "Matemática Aplicada e Estatística"}, "SSC": {"cor": "#56B4E9", "forma": "square", "nome": "Sistemas de Computação"}}}, "q5": {"cursos": ["BCD", "BCC", "EComp", "BSI", "BECD", "MACC", "Mat. Bach.", "Mat. Lic."], "nomes": ["Bach. Ciência de Dados", "Bach. Ciências de Computação", "Engenharia de Computação", "Bach. Sistemas de Informação", "Bach. Estatística e Ciência de Dados", "Bach. Matemática Aplicada e Computação Científica", "Bach. Matemática", "Lic. Matemática"], "celulas": [[null, [25, 16, 17], [25, 11, 18], [25, 6, 12], [25, 9, 10], [25, 16, 19], [25, 14, 17], [25, 5, 8]], [[40, 23, 24], null, [40, 11, 24], [40, 1, 11], [40, 2, 5], [40, 9, 13], [40, 8, 12], [40, 3, 6]], [[60, 6, 19], [60, 10, 23], null, [60, 0, 12], [60, 0, 8], [60, 3, 13], [60, 3, 13], [60, 4, 11]], [[39, 0, 11], [39, 1, 16], [39, 3, 17], null, [39, 2, 6], [39, 0, 6], [39, 1, 8], [39, 1, 4]], [[31, 12, 16], [31, 5, 9], [31, 6, 12], [31, 5, 7], null, [31, 12, 16], [31, 6, 10], [31, 0, 5]], [[28, 12, 13], [28, 3, 4], [28, 3, 8], [28, 0, 3], [28, 2, 7], null, [28, 22, 22], [28, 19, 19]], [[26, 4, 5], [26, 2, 2], [26, 3, 4], [26, 0, 1], [26, 1, 6], [26, 17, 17], null, [26, 21, 22]], [[28, 4, 4], [28, 2, 3], [28, 3, 4], [28, 0, 1], [28, 3, 8], [28, 11, 11], [28, 15, 19], null]]}};
+const D = {"q1": [{"s": "SSC0501", "nome": "Introdução à Ciência de Computação I", "sem": 1, "curso": "Sistemas de Informação", "adiadas": 21, "formatura": 0}, {"s": "SCC0502", "nome": "Algoritmos e Estruturas de Dados I", "sem": 2, "curso": "Sistemas de Informação", "adiadas": 17, "formatura": 0}, {"s": "SCC0202", "nome": "Algoritmos e Estruturas de Dados I", "sem": 2, "curso": "BCC", "adiadas": 13, "formatura": 0}, {"s": "SEL0637", "nome": "Circuitos Elétricos Lineares em Corrente Contínua", "sem": 2, "curso": "Eng. de Computação", "adiadas": 9, "formatura": 1}, {"s": "SCC0504", "nome": "Programação Orientada a Objetos", "sem": 3, "curso": "Sistemas de Informação", "adiadas": 9, "formatura": 0}], "q2": {"horas": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "dias": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], "alunos": [[62, 1584, 1584, 1383, 1383, 0, 105, 1066, 1075, 992, 948, 139, 566, 566, 480, 480], [0, 1018, 1018, 1305, 1305, 0, 174, 1139, 1139, 791, 682, 49, 619, 619, 395, 395], [0, 1529, 1529, 1640, 1640, 0, 116, 963, 928, 901, 864, 177, 362, 362, 347, 347], [58, 873, 911, 1506, 1015, 0, 229, 1261, 1261, 779, 634, 51, 426, 426, 451, 451], [0, 759, 759, 1127, 1127, 0, 151, 703, 703, 386, 197, 0, 374, 374, 225, 169], [0, 33, 33, 25, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}, "q3": {"cursos": ["Estatística e C. de Dados", "Matemática (lic.)", "Sistemas de Informação", "Mat. Aplicada e Comp. Científica", "Matemática (bach.)", "Ciência de Dados", "BCC", "Eng. de Computação"], "ob": [32, 32, 43, 30, 26, 30, 45, 63], "op": [45, 51, 40, 56, 61, 78, 95, 145]}, "q4": {"nos": [{"i": 1, "n": "Adenilso da Silva Simão", "g": "SSC", "x": -127.7, "y": -51.4, "k": 7}, {"i": 4, "n": "Adriano Kamimura Suzuki", "g": "SME", "x": -70.6, "y": -183.4, "k": 4}, {"i": 6, "n": "Afonso Paiva Neto", "g": "SME", "x": 121.3, "y": -179.9, "k": 1}, {"i": 7, "n": "Agma Juci Machado Traina", "g": "SCC", "x": 53.7, "y": 27.2, "k": 3}, {"i": 15, "n": "Alex Freitas de Campos", "g": "SMA", "x": 235.2, "y": -178.0, "k": 1}, {"i": 16, "n": "Alexandre Cláudio Botazzo Delbem", "g": "SSC", "x": -71.2, "y": -28.2, "k": 35}, {"i": 17, "n": "Alneu de Andrade Lopes", "g": "SCC", "x": 217.7, "y": 42.2, "k": 2}, {"i": 21, "n": "Ana Carolina Faustino", "g": "SMA", "x": -97.4, "y": 203.5, "k": 4}, {"i": 22, "n": "Ana Claudia Nabarro", "g": "SMA", "x": -160.8, "y": 175.8, "k": 1}, {"i": 24, "n": "Andre Luis dos Santos Duarte da Silva", "g": "SMA", "x": -193.1, "y": 205.5, "k": 1}, {"i": 26, "n": "André Carlos Ponce de Leon Ferreira de Carvalho", "g": "SME", "x": -89.0, "y": -115.2, "k": 4}, {"i": 30, "n": "Antonio Castelo Filho", "g": "SME", "x": -68.7, "y": -221.6, "k": 2}, {"i": 43, "n": "Bruna Carolina Rodrigues da Cunha", "g": "SCC", "x": 221.1, "y": -91.0, "k": 2}, {"i": 44, "n": "Caetano Traina Junior", "g": "SCC", "x": 80.3, "y": -30.3, "k": 6}, {"i": 47, "n": "Carlos Alberto Maquera Apaza", "g": "SMA", "x": -65.0, "y": 173.3, "k": 1}, {"i": 53, "n": "Cibele Maria Russo", "g": "SME", "x": -174.2, "y": -131.0, "k": 21}, {"i": 56, "n": "Cláudio Fabiano Motta Toledo", "g": "SSC", "x": -107.4, "y": -80.4, "k": 3}, {"i": 58, "n": "Cristina Dutra de Aguiar", "g": "SCC", "x": 117.4, "y": -81.8, "k": 5}, {"i": 61, "n": "Daiane de Souza Santos", "g": "SME", "x": -234.8, "y": -69.5, "k": 2}, {"i": 66, "n": "Daniel Smania Brandão", "g": "SMA", "x": -113.4, "y": 153.9, "k": 15}, {"i": 68, "n": "Danilo Hernane Spatti", "g": "SSC", "x": -140.3, "y": 0.1, "k": 16}, {"i": 71, "n": "Denis Fernando Wolf", "g": "SSC", "x": -38.8, "y": 57.2, "k": 4}, {"i": 73, "n": "Denner Dias Barros", "g": "SMA", "x": -64.0, "y": 97.6, "k": 5}, {"i": 75, "n": "Diego Furtado Silva", "g": "SCC", "x": 236.7, "y": 2.5, "k": 5}, {"i": 76, "n": "Diego Raphael Amancio", "g": "SCC", "x": 114.8, "y": 59.8, "k": 3}, {"i": 77, "n": "Dilvan de Abreu Moreira", "g": "SCC", "x": 145.9, "y": -28.5, "k": 3}, {"i": 79, "n": "Ederson Moreira dos Santos", "g": "SMA", "x": 28.8, "y": 88.2, "k": 1}, {"i": 85, "n": "Eduardo Fontoura Costa", "g": "SME", "x": -283.8, "y": 17.3, "k": 4}, {"i": 86, "n": "Eduardo do Valle Simões", "g": "SSC", "x": -71.4, "y": -85.1, "k": 4}, {"i": 87, "n": "Eeltje Cornelis Nijholt", "g": "SME", "x": 92.9, "y": -114.6, "k": 2}, {"i": 88, "n": "Elaine Parros Machado de Sousa", "g": "SCC", "x": 110.3, "y": -12.7, "k": 5}, {"i": 89, "n": "Elias Salomão Helou Neto", "g": "SME", "x": -145.1, "y": 112.3, "k": 6}, {"i": 90, "n": "Elisa Yumi Nakagawa", "g": "SSC", "x": -259.3, "y": 42.0, "k": 6}, {"i": 91, "n": "Ellen Francine Barbosa", "g": "SSC", "x": -207.1, "y": 26.5, "k": 23}, {"i": 97, "n": "Eugenio Tommaso Massa", "g": "SMA", "x": 95.0, "y": 181.7, "k": 1}, {"i": 108, "n": "Fernando Manfio", "g": "SMA", "x": 36.2, "y": 123.5, "k": 2}, {"i": 110, "n": "Fernando Santos Osório", "g": "SSC", "x": -194.7, "y": 96.9, "k": 14}, {"i": 112, "n": "Francisco Aparecido Rodrigues", "g": "SME", "x": -123.6, "y": -112.4, "k": 6}, {"i": 113, "n": "Francisco José Monaco", "g": "SSC", "x": -21.3, "y": -0.8, "k": 3}, {"i": 116, "n": "Franklina Maria Bragion de Toledo", "g": "SME", "x": 53.7, "y": -52.8, "k": 2}, {"i": 117, "n": "Fábio Manoel França Lobato", "g": "SCC", "x": 202.9, "y": 10.7, "k": 4}, {"i": 118, "n": "Gabriel Cueva Candido Soares de Araujo", "g": "SMA", "x": -197.7, "y": 167.5, "k": 1}, {"i": 119, "n": "Gabriel Ponce", "g": "SMA", "x": -168.7, "y": 141.8, "k": 1}, {"i": 121, "n": "Geovane Augusto Haveroth", "g": "SME", "x": 76.8, "y": -241.1, "k": 1}, {"i": 127, "n": "Guilherme Lima Ferreira da Silva", "g": "SMA", "x": 135.8, "y": 167.1, "k": 1}, {"i": 129, "n": "Gustavo Carlos Buscaglia", "g": "SME", "x": 45.0, "y": -186.5, "k": 13}, {"i": 134, "n": "Hermes Senger", "g": "SSC", "x": -185.1, "y": -53.4, "k": 15}, {"i": 146, "n": "Jean Roberto Ponciano", "g": "SCC", "x": 135.5, "y": 92.3, "k": 3}, {"i": 148, "n": "Jo Ueyama", "g": "SSC", "x": -138.3, "y": 78.2, "k": 2}, {"i": 152, "n": "Jorge Luis Bazán Guzmán", "g": "SME", "x": -44.6, "y": -160.3, "k": 4}, {"i": 157, "n": "José Alberto Cuminato", "g": "SME", "x": -13.6, "y": 33.1, "k": 2}, {"i": 160, "n": "José Fernando Rodrigues Junior", "g": "SCC", "x": 171.3, "y": -74.4, "k": 16}, {"i": 163, "n": "João Luis Garcia Rosa", "g": "SCC", "x": 59.1, "y": 71.1, "k": 1}, {"i": 165, "n": "João do Espírito Santo Batista Neto", "g": "SCC", "x": 165.7, "y": 50.4, "k": 13}, {"i": 167, "n": "Juliana Cobre", "g": "SME", "x": -106.1, "y": -179.7, "k": 4}, {"i": 170, "n": "Júlio Cezar Estrella", "g": "SSC", "x": -15.8, "y": -41.1, "k": 3}, {"i": 171, "n": "Kalinka Regina Lucas Jaquie Castelo Branco", "g": "SSC", "x": -111.8, "y": 101.5, "k": 3}, {"i": 172, "n": "Kamila Rios da Hora Rodrigues", "g": "SCC", "x": 202.6, "y": -24.1, "k": 6}, {"i": 174, "n": "Katiane Silva Conceição", "g": "SME", "x": -117.0, "y": -146.6, "k": 12}, {"i": 178, "n": "Leandro Fiorini Aurichi", "g": "SMA", "x": -1.8, "y": 202.6, "k": 4}, {"i": 179, "n": "Leandro Franco de Souza", "g": "SME", "x": -32.3, "y": -192.8, "k": 5}, {"i": 180, "n": "Leo Sampaio Ferraz Ribeiro", "g": "SCC", "x": 80.0, "y": 4.4, "k": 3}, {"i": 187, "n": "Livia Souza Freire Grion", "g": "SME", "x": -7.9, "y": -250.4, "k": 1}, {"i": 189, "n": "Lucas Pascotti Valem", "g": "SCC", "x": 307.8, "y": 94.4, "k": 3}, {"i": 190, "n": "Lucas Roberto de Lima", "g": "SMA", "x": -20.6, "y": 86.8, "k": 1}, {"i": 194, "n": "Luis Gustavo Nonato", "g": "SME", "x": -47.0, "y": 23.3, "k": 9}, {"i": 202, "n": "Ma To Fu", "g": "SMA", "x": -49.4, "y": 222.4, "k": 13}, {"i": 213, "n": "Marcelo Garcia Manzato", "g": "SCC", "x": 176.9, "y": 100.7, "k": 7}, {"i": 219, "n": "Marcia Cristina Anderson Braz Federson", "g": "SMA", "x": 275.8, "y": -163.2, "k": 1}, {"i": 223, "n": "Marcos Mansano Furlan", "g": "SME", "x": 134.7, "y": -112.1, "k": 1}, {"i": 227, "n": "Maria Cristina Ferreira de Oliveira", "g": "SCC", "x": 151.4, "y": 124.5, "k": 4}, {"i": 228, "n": "Maria Luísa Bambozzi de Oliveira", "g": "SME", "x": 154.2, "y": -191.3, "k": 1}, {"i": 231, "n": "Maria da Graça Campos Pimentel", "g": "SCC", "x": 172.5, "y": -6.2, "k": 10}, {"i": 232, "n": "Mariana Cúri", "g": "SME", "x": -174.2, "y": -184.8, "k": 9}, {"i": 233, "n": "Marina Andretta", "g": "SME", "x": -254.1, "y": -0.8, "k": 5}, {"i": 234, "n": "Marinho Gomes de Andrade Filho", "g": "SME", "x": -142.1, "y": -83.0, "k": 12}, {"i": 240, "n": "Matheus Machado dos Santos", "g": "SSC", "x": 6.3, "y": 61.7, "k": 2}, {"i": 244, "n": "Michela Tuchapesk da Silva", "g": "SMA", "x": -65.8, "y": 132.4, "k": 4}, {"i": 245, "n": "Miguel Vinicius Santini Frasson", "g": "SME", "x": 6.1, "y": -108.2, "k": 2}, {"i": 247, "n": "Mirela Teixeira Cazzolato", "g": "SCC", "x": 117.6, "y": 137.0, "k": 2}, {"i": 248, "n": "Moacir Antonelli Ponti", "g": "SCC", "x": 100.7, "y": 91.6, "k": 6}, {"i": 251, "n": "Márcia Mazzeo Grande", "g": "SSC", "x": -239.3, "y": 70.4, "k": 2}, {"i": 252, "n": "Márcio Eduardo Delamaro", "g": "SSC", "x": -91.8, "y": 52.1, "k": 19}, {"i": 253, "n": "Mário de Castro Andrade Filho", "g": "SME", "x": -208.4, "y": -190.5, "k": 1}, {"i": 256, "n": "Nivaldo de Góes Grulha Junior", "g": "SMA", "x": -0.4, "y": 146.6, "k": 2}, {"i": 257, "n": "Oilson Alberto Gonzatto Junior", "g": "SME", "x": -218.3, "y": -100.2, "k": 2}, {"i": 260, "n": "Oziride Manzoli Neto", "g": "SMA", "x": 367.7, "y": 111.2, "k": 1}, {"i": 264, "n": "Paulo Afonso Faria da Veiga", "g": "SME", "x": 19.6, "y": -46.0, "k": 4}, {"i": 267, "n": "Paulo Leandro Dattori da Silva", "g": "SMA", "x": 83.6, "y": 129.5, "k": 10}, {"i": 268, "n": "Paulo Sergio Lopes de Souza", "g": "SSC", "x": -35.7, "y": -72.6, "k": 4}, {"i": 272, "n": "Pedro Tavares Paes Lopes", "g": "SMA", "x": 218.8, "y": -134.5, "k": 1}, {"i": 278, "n": "Reiko Aoki", "g": "SME", "x": -56.4, "y": -127.6, "k": 2}, {"i": 279, "n": "Renata Cristina Geromel Meneghetti", "g": "SMA", "x": -33.5, "y": 158.5, "k": 10}, {"i": 280, "n": "Renata Pontin de Mattos Fortes", "g": "SCC", "x": 252.9, "y": -64.9, "k": 2}, {"i": 282, "n": "Renato Moraes Silva", "g": "SCC", "x": 83.0, "y": 45.8, "k": 2}, {"i": 287, "n": "Ricardo Cerri", "g": "SCC", "x": 250.8, "y": -29.4, "k": 2}, {"i": 288, "n": "Ricardo Marcondes Marcacini", "g": "SCC", "x": 210.3, "y": 76.3, "k": 5}, {"i": 292, "n": "Roberta Godoi Wik Atique", "g": "SMA", "x": -132.2, "y": 202.5, "k": 1}, {"i": 297, "n": "Robson Leonardo Ferreira Cordeiro", "g": "SCC", "x": 86.5, "y": -64.6, "k": 3}, {"i": 298, "n": "Rodolfo Ipolito Meneguette", "g": "SSC", "x": -157.9, "y": 49.5, "k": 5}, {"i": 305, "n": "Rosana Teresinha Vaccare Braga", "g": "SSC", "x": -231.4, "y": -27.2, "k": 12}, {"i": 306, "n": "Roseli Aparecida Francelin Romero", "g": "SCC", "x": 219.7, "y": -54.3, "k": 8}, {"i": 307, "n": "Rudinei Goularte", "g": "SCC", "x": 139.8, "y": 5.8, "k": 9}, {"i": 308, "n": "Sarita Mazzini Bruschi", "g": "SSC", "x": -82.4, "y": -150.7, "k": 4}, {"i": 313, "n": "Simone do Rocio Senger de Souza", "g": "SSC", "x": -283.8, "y": -46.3, "k": 23}, {"i": 314, "n": "Solange Oliveira Rezende", "g": "SCC", "x": 110.0, "y": 23.9, "k": 12}, {"i": 321, "n": "Thiago Alexandre Salgueiro Pardo", "g": "SCC", "x": 19.3, "y": 21.8, "k": 9}, {"i": 323, "n": "Thomas Kauê Dal'maso Peron", "g": "SME", "x": -220.7, "y": -157.9, "k": 1}, {"i": 324, "n": "Tiago Pereira da Silva", "g": "SME", "x": 11.6, "y": -12.1, "k": 4}, {"i": 330, "n": "Vanderlei Bonato", "g": "SSC", "x": -238.8, "y": -128.3, "k": 3}, {"i": 334, "n": "Vicente Garibay Cancho", "g": "SME", "x": -140.1, "y": -172.7, "k": 3}, {"i": 336, "n": "Victor Hugo Jorge Pérez", "g": "SMA", "x": 257.9, "y": -121.5, "k": 1}, {"i": 339, "n": "Vinícius Colferai Corrêa Miranda", "g": "SMA", "x": 3.4, "y": 112.0, "k": 1}, {"i": 341, "n": "Wagner Vieira Leite Nunes", "g": "SMA", "x": 352.4, "y": 160.2, "k": 1}, {"i": 342, "n": "Walter Alberto de Siqueira Pedra", "g": "SMA", "x": -33.6, "y": 119.1, "k": 2}, {"i": 344, "n": "Willian Hans Goes Corrêa", "g": "SMA", "x": -161.4, "y": 221.5, "k": 1}, {"i": 348, "n": "Éder Rítis Aragão Costa", "g": "SMA", "x": 55.8, "y": 160.7, "k": 1}], "arestas": [[112, 194, 1], [76, 213, 1], [76, 248, 1], [213, 248, 1], [288, 307, 1], [76, 163, 1], [76, 282, 1], [76, 321, 1], [163, 282, 1], [163, 321, 1], [282, 321, 1], [165, 231, 4], [165, 180, 2], [180, 231, 1], [247, 248, 1], [77, 172, 1], [17, 75, 1], [117, 160, 1], [44, 58, 3], [44, 88, 3], [44, 160, 4], [44, 297, 3], [58, 88, 3], [58, 160, 3], [58, 297, 2], [88, 160, 3], [88, 297, 2], [160, 297, 3], [7, 44, 1], [146, 165, 2], [146, 227, 2], [146, 248, 1], [146, 288, 1], [165, 227, 2], [165, 248, 2], [165, 288, 2], [227, 248, 2], [227, 288, 2], [248, 288, 2], [43, 172, 2], [43, 231, 2], [43, 280, 2], [172, 231, 2], [172, 280, 2], [231, 280, 2], [75, 231, 1], [75, 306, 2], [231, 306, 1], [160, 287, 1], [160, 306, 1], [75, 287, 1], [287, 306, 1], [77, 306, 1], [117, 288, 1], [7, 314, 1], [307, 314, 5], [172, 307, 1], [172, 314, 1], [44, 180, 1], [44, 307, 1], [44, 314, 1], [44, 321, 1], [180, 307, 1], [180, 314, 1], [180, 321, 1], [307, 321, 1], [314, 321, 1], [17, 165, 1], [17, 314, 1], [165, 314, 3], [189, 213, 1], [88, 117, 1], [88, 146, 1], [88, 165, 1], [88, 307, 1], [88, 314, 1], [117, 146, 1], [117, 165, 1], [117, 307, 1], [117, 314, 1], [146, 307, 1], [146, 314, 1], [165, 307, 2], [77, 165, 1], [77, 160, 1], [77, 282, 1], [77, 307, 1], [77, 314, 1], [165, 160, 4], [165, 282, 1], [160, 282, 1], [160, 307, 1], [160, 314, 1], [282, 307, 1], [282, 314, 1], [172, 306, 1], [58, 231, 1], [213, 307, 1], [194, 321, 4], [160, 231, 2], [76, 165, 1], [76, 160, 1], [76, 231, 1], [245, 264, 1], [244, 279, 1], [97, 127, 1], [97, 267, 1], [127, 267, 1], [47, 202, 1], [15, 219, 1], [15, 272, 1], [15, 336, 1], [219, 272, 1], [219, 336, 1], [272, 336, 1], [73, 279, 1], [79, 108, 1], [79, 190, 1], [79, 256, 1], [79, 339, 1], [79, 342, 1], [108, 190, 1], [108, 256, 1], [108, 339, 1], [108, 342, 1], [190, 256, 1], [190, 339, 1], [190, 342, 1], [256, 339, 1], [256, 342, 1], [339, 342, 1], [22, 24, 1], [22, 118, 1], [22, 119, 1], [22, 292, 1], [22, 344, 1], [24, 118, 1], [24, 119, 1], [24, 292, 1], [24, 344, 1], [118, 119, 1], [118, 292, 1], [118, 344, 1], [119, 292, 1], [119, 344, 1], [292, 344, 1], [260, 341, 1], [202, 279, 1], [73, 244, 1], [178, 202, 1], [66, 244, 1], [108, 267, 1], [21, 244, 1], [348, 267, 1], [116, 223, 1], [112, 234, 4], [53, 323, 1], [194, 264, 1], [194, 324, 1], [264, 324, 1], [129, 228, 1], [89, 233, 2], [116, 324, 1], [61, 89, 1], [87, 129, 2], [89, 194, 1], [157, 324, 2], [121, 129, 1], [129, 179, 1], [4, 129, 1], [4, 152, 1], [4, 245, 1], [4, 278, 1], [129, 152, 1], [129, 245, 1], [129, 278, 1], [152, 245, 1], [152, 278, 1], [245, 278, 1], [6, 129, 1], [30, 179, 2], [30, 187, 1], [179, 187, 1], [87, 264, 1], [129, 264, 1], [4, 167, 2], [4, 174, 1], [4, 334, 2], [167, 174, 1], [167, 334, 2], [174, 334, 1], [53, 174, 9], [53, 112, 3], [53, 234, 9], [53, 257, 1], [112, 257, 1], [234, 257, 2], [152, 174, 1], [174, 232, 1], [53, 278, 1], [53, 253, 1], [53, 334, 1], [53, 61, 1], [174, 234, 8], [112, 174, 2], [26, 53, 1], [26, 174, 1], [26, 234, 1], [53, 167, 1], [53, 232, 1], [167, 232, 1], [26, 179, 1], [112, 232, 1], [53, 85, 2], [53, 233, 2], [85, 233, 2], [1, 252, 3], [68, 330, 2], [16, 171, 3], [148, 313, 1], [16, 252, 2], [240, 248, 1], [1, 56, 1], [86, 268, 1], [86, 308, 1], [268, 308, 1], [1, 313, 2], [252, 313, 2], [91, 305, 10], [91, 313, 7], [305, 313, 4], [90, 91, 2], [90, 305, 4], [90, 313, 2], [298, 313, 2], [56, 91, 1], [86, 134, 1], [68, 91, 12], [68, 110, 12], [68, 134, 12], [68, 305, 4], [91, 110, 12], [91, 134, 12], [110, 134, 12], [110, 305, 4], [134, 305, 4], [16, 91, 3], [16, 68, 2], [16, 110, 3], [16, 134, 4], [90, 252, 1], [68, 313, 2], [110, 313, 2], [134, 313, 2], [86, 252, 1], [110, 252, 1], [16, 90, 1], [16, 113, 3], [71, 252, 2], [71, 240, 1], [252, 240, 1], [68, 71, 1], [68, 252, 1], [16, 298, 1], [171, 298, 1], [16, 308, 1], [16, 268, 1], [16, 170, 2], [194, 252, 3], [252, 321, 3], [16, 194, 1], [16, 321, 1], [148, 252, 1], [148, 298, 1], [252, 298, 1], [1, 268, 1], [252, 268, 1], [91, 251, 2], [251, 305, 2]], "grupos": {"SCC": {"cor": "#0072B2", "forma": "circle", "nome": "Ciências de Computação"}, "SMA": {"cor": "#E69F00", "forma": "triangle-up", "nome": "Matemática"}, "SME": {"cor": "#009E73", "forma": "diamond", "nome": "Matemática Aplicada e Estatística"}, "SSC": {"cor": "#56B4E9", "forma": "square", "nome": "Sistemas de Computação"}}}, "q5": {"cursos": ["BCD", "BCC", "EComp", "BSI", "BECD", "MACC", "Mat. Bach.", "Mat. Lic."], "nomes": ["Bach. Ciência de Dados", "Bach. Ciências de Computação", "Engenharia de Computação", "Bach. Sistemas de Informação", "Bach. Estatística e Ciência de Dados", "Bach. Matemática Aplicada e Computação Científica", "Bach. Matemática", "Lic. Matemática"], "celulas": [[null, [25, 16, 17], [25, 11, 18], [25, 6, 12], [25, 9, 10], [25, 16, 19], [25, 14, 17], [25, 5, 8]], [[40, 23, 24], null, [40, 11, 24], [40, 1, 11], [40, 2, 5], [40, 9, 13], [40, 8, 12], [40, 3, 6]], [[60, 6, 19], [60, 10, 23], null, [60, 0, 12], [60, 0, 8], [60, 3, 13], [60, 3, 13], [60, 4, 11]], [[39, 0, 11], [39, 1, 16], [39, 3, 17], null, [39, 2, 6], [39, 0, 6], [39, 1, 8], [39, 1, 4]], [[31, 12, 16], [31, 5, 9], [31, 6, 12], [31, 5, 7], null, [31, 12, 16], [31, 6, 10], [31, 0, 5]], [[28, 12, 13], [28, 3, 4], [28, 3, 8], [28, 0, 3], [28, 2, 7], null, [28, 22, 22], [28, 19, 19]], [[26, 4, 5], [26, 2, 2], [26, 3, 4], [26, 0, 1], [26, 1, 6], [26, 17, 17], null, [26, 21, 22]], [[28, 4, 4], [28, 2, 3], [28, 3, 4], [28, 0, 1], [28, 3, 8], [28, 11, 11], [28, 15, 19], null]]}};
 const COR = {tinta: "#0b0b0b", tinta2: "#52514e", muda: "#898781", grade: "#e1e0d9",
-             cinza: "#a9a8a0", azul: "#2a78d6", azulClaro: "#a5c8f0", fundo: "white"};
+             cinza: "#a9a8a0", turquesa: "#1094AB", dourado: "#FCB421", fundo: "white"};
 const VIS = Object.fromEntries(VISUALIZACOES.map((v) => [v.id, v]));
 const cfg = {displayModeBar: false, responsive: true};
-const base = {font: {family: "Inter, Arial, sans-serif", size: 12, color: COR.tinta2},
-              paper_bgcolor: COR.fundo, plot_bgcolor: COR.fundo, showlegend: false,
+const base = {font: {family: "Inter, Arial, sans-serif", size: 11, color: COR.tinta2},
+              paper_bgcolor: COR.fundo, plot_bgcolor: COR.fundo, showlegend: false, autosize: true,
               hoverlabel: {bgcolor: "white", bordercolor: COR.grade, font: {color: COR.tinta}}};
-const MAIS = "<br><i style='color:#2a78d6'>clique para ver mais detalhes</i>";
+const MAIS = "<br><i style='color:#1094AB'>clique para ver mais detalhes</i>";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const fmt = (n) => n.toLocaleString("pt-BR");
-
-// cabeçalho de cada cartão a partir da lista de visualizações do menu.js; clique leva à página
-const graficos = {};
-document.querySelectorAll(".cartao").forEach((c) => {
-  const v = VIS[c.dataset.vis];
-  c.querySelector(".rotulo").textContent = v.rotulo;
-  c.querySelector("h2").textContent = v.titulo;
-  c.querySelector(".topo a").href = v.arquivo;
-  graficos[v.id] = c.querySelector(".grafico");
-});
-const ir = (id) => () => { window.location.href = VIS[id].arquivo; };
 const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e legenda embaixo
+
+// cada mosaico leva à página da visualização (clique ou Enter)
+const graficos = {};
+document.querySelectorAll(".tile").forEach((t) => {
+  const v = VIS[t.dataset.vis];
+  t.title = `${v.rotulo}: ${v.titulo}`;
+  const ir = () => { window.location.href = v.arquivo; };
+  t.addEventListener("click", ir);
+  t.addEventListener("keydown", (e) => { if (e.key === "Enter") ir(); });
+  graficos[v.id] = t.querySelector(".grafico");
+});
 
 // Q1: barras ordenadas
 (function () {
   const r = [...D.q1].reverse();
   Plotly.newPlot(graficos.q1, [{
     type: "bar", orientation: "h", x: r.map((d) => d.adiadas),
-    y: r.map((d) => `<b>${d.s}</b><br>${d.curso}`),
-    marker: {color: r.map((d) => d.formatura > 0 ? COR.azul : COR.cinza)},
-    text: r.map((d) => estreito ? String(d.adiadas) + (d.formatura > 0 ? ` (+${d.formatura})` : "")
-      : `${d.adiadas} adiadas` + (d.formatura > 0 ? ` · formatura +${d.formatura}` : "")),
+    y: r.map((d) => `<b>${d.s}</b> · ${d.curso}`),
+    marker: {color: r.map((d) => d.formatura > 0 ? COR.turquesa : COR.cinza)},
+    text: r.map((d) => String(d.adiadas) + (d.formatura > 0 ? ` · formatura +${d.formatura}` : "")),
     textposition: "outside", cliponaxis: false, textfont: {color: COR.tinta2},
     customdata: r.map((d) => `<b>${d.s}</b> · ${esc(d.nome)}<br>${esc(d.curso)}, ${d.sem}º semestre<br>` +
       `reprovar adia ${d.adiadas} disciplinas · ` + (d.formatura > 0 ? `formatura atrasa ${d.formatura} semestre(s)` : "formatura não atrasa")),
     hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
-  }], {...base, margin: {l: 10, r: estreito ? 40 : 120, t: 6, b: 34}, bargap: 0.35,
-       xaxis: {title: {text: "disciplinas adiadas", font: {size: 11}}, gridcolor: COR.grade, zeroline: false, fixedrange: true},
-       yaxis: {fixedrange: true, ticksuffix: "  ", automargin: true}}, cfg);
+  }], {...base, margin: {l: 6, r: 70, t: 4, b: 26}, bargap: 0.3,
+       xaxis: {title: {text: "disciplinas adiadas", font: {size: 10}, standoff: 4}, gridcolor: COR.grade, zeroline: false,
+               fixedrange: true, automargin: true},
+       yaxis: {fixedrange: true, ticksuffix: " ", automargin: true}}, cfg);
 })();
 
 // Q2: alunos em aula a cada hora, média dos seis dias (segunda a sábado)
@@ -142,13 +145,13 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const H = D.q2.horas, nd = D.q2.dias.length;
   const media = H.map((_, i) => Math.round(D.q2.alunos.reduce((s, dia) => s + dia[i], 0) / nd));
   Plotly.newPlot(graficos.q2, [{type: "scatter", mode: "lines+markers", x: H, y: media,
-    line: {color: COR.azul, width: 2.5}, marker: {color: COR.azul, size: 6},
-    fill: "tozeroy", fillcolor: "rgba(42,120,214,0.15)",
+    line: {color: COR.turquesa, width: 2.5}, marker: {color: COR.turquesa, size: 5},
+    fill: "tozeroy", fillcolor: "rgba(16,148,171,0.15)",
     hovertemplate: "<b>%{x}h</b>: %{y:,} alunos em aula<br>média de segunda a sábado" + MAIS + "<extra></extra>"}],
-    {...base, margin: {l: 52, r: 10, t: 6, b: 34}, separators: ",.", hovermode: "closest",
-     xaxis: {tickvals: H, ticksuffix: "h", showgrid: false, zeroline: false, fixedrange: true},
-     yaxis: {title: {text: "alunos em aula (média)", font: {size: 11}}, gridcolor: COR.grade, zeroline: false,
-             fixedrange: true, tickformat: ",d", rangemode: "tozero"}}, cfg);
+    {...base, margin: {l: 6, r: 8, t: 6, b: 22}, separators: ",.", hovermode: "closest",
+     xaxis: {tickvals: H.filter((h) => h % 2 === 0), ticksuffix: "h", showgrid: false, zeroline: false, fixedrange: true},
+     yaxis: {gridcolor: COR.grade, zeroline: false, fixedrange: true, tickformat: ",d", rangemode: "tozero",
+             automargin: true}}, cfg);
 })();
 
 // Q3: barras empilhadas de obrigatórias e optativas por curso
@@ -156,15 +159,18 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const c = D.q3.cursos;
   const dica = (tipo, vs) => c.map((nome, i) => `<b>${esc(nome)}</b><br>${vs[i]} ${tipo} de ${D.q3.ob[i] + D.q3.op[i]} disciplinas`);
   Plotly.newPlot(graficos.q3, [
-    {type: "bar", orientation: "h", name: "obrigatórias", y: c, x: D.q3.ob, marker: {color: COR.azul},
-     text: D.q3.ob, textposition: "inside", insidetextanchor: "middle", textfont: {color: "white"},
+    {type: "bar", orientation: "h", name: "obrigatórias", y: c, x: D.q3.ob, marker: {color: COR.turquesa},
+     text: D.q3.ob, textposition: "inside", insidetextanchor: "middle", textangle: 0, textfont: {color: "white", size: 10},
      customdata: dica("obrigatórias", D.q3.ob), hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"},
-    {type: "bar", orientation: "h", name: "optativas", y: c, x: D.q3.op, marker: {color: COR.azulClaro},
-     text: D.q3.op, textposition: "inside", insidetextanchor: "middle", textfont: {color: COR.tinta},
+    {type: "bar", orientation: "h", name: "optativas", y: c, x: D.q3.op, marker: {color: COR.dourado},
+     text: D.q3.op, textposition: "inside", insidetextanchor: "middle", textangle: 0, textfont: {color: COR.tinta, size: 10},
      customdata: dica("optativas", D.q3.op), hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"},
-  ], {...base, barmode: "stack", bargap: 0.3, margin: {l: 10, r: 10, t: 6, b: 34},
-      xaxis: {title: {text: "disciplinas na grade", font: {size: 11}}, gridcolor: COR.grade, zeroline: false, fixedrange: true},
-      yaxis: {fixedrange: true, ticksuffix: "  ", automargin: true}}, cfg);
+  ], {...base, barmode: "stack", bargap: 0.25, showlegend: true,
+      legend: {orientation: "h", x: 1, xanchor: "right", y: 1, yanchor: "bottom", font: {size: 10},
+               traceorder: "normal", itemclick: false, itemdoubleclick: false},
+      margin: {l: 6, r: 8, t: 20, b: 18},
+      xaxis: {gridcolor: COR.grade, zeroline: false, fixedrange: true},
+      yaxis: {fixedrange: true, ticksuffix: " ", automargin: true, tickfont: {size: 10}}}, cfg);
 })();
 
 // Q4: rede dos docentes do ICMC (posições da visualização completa)
@@ -176,20 +182,19 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
                    line: {color: "#c9c8c0", width: 0.8}, showlegend: false}];
   Object.entries(R.grupos).forEach(([p, g]) => {
     const ns = R.nos.filter((n) => n.g === p);
-    traces.push({type: "scatter", mode: "markers", name: `<b>${p}</b><br>${g.nome.replace(" e ", " e<br>")}`, x: ns.map((n) => n.x), y: ns.map((n) => n.y),
-      marker: {color: g.cor, symbol: g.forma, size: ns.map((n) => 1.5 * (5 + 1.6 * Math.sqrt(n.k))), line: {color: "#52514e", width: 0.5}},
+    traces.push({type: "scatter", mode: "markers", name: `<b>${p}</b>`, x: ns.map((n) => n.x), y: ns.map((n) => n.y),
+      marker: {color: g.cor, symbol: g.forma, size: ns.map((n) => 6 + 1.8 * Math.sqrt(n.k)), line: {color: "#52514e", width: 0.5}},
       customdata: ns.map((n) => `<b>${esc(n.n)}</b><br>${p} · ${esc(g.nome)} · ${n.k} disciplinas`),
       hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"});
   });
   Plotly.newPlot(graficos.q4, traces, {...base, showlegend: true, hovermode: "closest",
-    legend: estreito ? {orientation: "h", x: 0, y: -0.02, yanchor: "top", font: {size: 10}, itemclick: false, itemdoubleclick: false}
-      : {orientation: "v", x: 1, xanchor: "left", y: 0.5, yanchor: "middle", font: {size: 11},
-         itemclick: false, itemdoubleclick: false, tracegroupgap: 8},
-    margin: {l: 6, r: 6, t: 6, b: 6},
+    legend: {orientation: "h", x: 0.5, xanchor: "center", y: 0, yanchor: "top", font: {size: 10},
+             itemclick: false, itemdoubleclick: false},
+    margin: {l: 4, r: 4, t: 4, b: 4},
     xaxis: {visible: false, fixedrange: true}, yaxis: {visible: false, scaleanchor: "x", fixedrange: true}}, cfg);
 })();
 
-// Q5: matriz curso × curso (linha → coluna), com a mesma escala azul da visualização
+// Q5: matriz curso × curso (linha → coluna), com a mesma escala turquesa da visualização
 (function () {
   const M = D.q5, c = M.cursos;
   const z = M.celulas.map((l) => l.map((v) => (v ? Math.round(100 * v[2] / v[0]) : null)));
@@ -200,15 +205,17 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const shapes = c.map((_, i) => ({type: "rect", layer: "below", x0: i - 0.5, x1: i + 0.5, y0: i - 0.5, y1: i + 0.5,
     fillcolor: "#efeee8", line: {width: 0}}));
   Plotly.newPlot(graficos.q5, [{type: "heatmap", z, x: c, y: c, text: txt, texttemplate: "%{text}",
-    textfont: {size: estreito ? 9 : 11}, customdata: dica, hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
+    textfont: {size: 10}, customdata: dica, hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
     zmin: 0, zmax: 100, xgap: 2, ygap: 2, hoverongaps: false, showscale: false,
-    colorscale: [[0, "#eef3fa"], [0.5, "#6aa1d8"], [1, "#08306b"]]}],
-    {...base, shapes, margin: {l: 6, r: 6, t: 6, b: 6},
-     xaxis: {side: "top", tickangle: estreito ? -45 : 0, tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true},
+    colorscale: [[0, "#e3f4f7"], [0.5, "#4fb3c6"], [1, "#07505d"]]}],
+    {...base, shapes, margin: {l: 4, r: 4, t: 4, b: 4},
+     xaxis: {side: "top", tickangle: -35, tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true},
      yaxis: {autorange: "reversed", tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true}}, cfg);
 })();
 
-Object.entries(graficos).forEach(([id, el]) => el.on("plotly_click", ir(id)));
+// redesenha cada gráfico quando o mosaico muda de tamanho (a grade se acomoda depois do primeiro desenho)
+const obs = new ResizeObserver((itens) => itens.forEach((i) => Plotly.Plots.resize(i.target)));
+Object.values(graficos).forEach((g) => obs.observe(g));
 })();
 </script>
 </body>

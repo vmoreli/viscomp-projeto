@@ -3,6 +3,7 @@ Chromium: pip install playwright; python -m playwright install chromium).
 
 Uso, a partir da raiz do repositório: python scripts/capturas_q1.py .
 """
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -19,6 +20,9 @@ CAPTURAS = [
 with sync_playwright() as p:
     nav = p.chromium.launch()
     pag = nav.new_page(viewport={"width": 1300, "height": 900}, device_scale_factor=2)
+    if os.environ.get("PLOTLY_JS"):   # sem internet: cópia local do plotly.min.js 2.35.2
+        pag.route("**/plotly.min.js", lambda r: r.fulfill(path=os.environ["PLOTLY_JS"],
+                                                          content_type="application/javascript"))
     erros = []
     pag.on("requestfailed", lambda r: erros.append(r.url))
     pag.goto(url, wait_until="networkidle")
@@ -40,5 +44,5 @@ with sync_playwright() as p:
         topo = pag.evaluate("document.querySelector('.v1 .ytick b')?.textContent || ''")
         print(arquivo, "| título:", pag.text_content(".t2"), "| barra marcada:", topo)
         # recorta só o painel (o div que contém os controles e os gráficos)
-        pag.locator("div:has(> .ctl)").first.screenshot(path=str(saida / arquivo))
+        pag.locator("main").screenshot(path=str(saida / arquivo))
     nav.close()

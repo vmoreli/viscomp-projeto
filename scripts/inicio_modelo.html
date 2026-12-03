@@ -7,80 +7,84 @@
 <!-- Gerado por scripts/gerar_inicio.py a partir de scripts/inicio_modelo.html; não edite à mão. -->
 <script src="menu.js" data-atual="inicio"></script>
 <style>
-  body { margin: 0; background: #fcfcfb; color: #52514e; font: 15px/1.5 Inter, Arial, sans-serif; }
-  main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 40px; }
-  h1 { margin: 0 0 6px; font-size: 26px; color: #0b0b0b; }
-  .intro { margin: 0 0 4px; max-width: 820px; }
-  .autores { margin: 0 0 18px; font-size: 13px; color: #898781; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi { background: white; border: 1px solid #e1e0d9; border-radius: 6px; padding: 10px 14px; }
-  .kpi b { display: block; font-size: 24px; color: #0b0b0b; line-height: 1.2; }
-  .kpi span { font-size: 13px; }
-  .painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; }
-  .cartao { background: white; border: 1px solid #e1e0d9; border-radius: 6px; padding: 12px 14px 6px;
-            display: flex; flex-direction: column; min-width: 0; }
-  .cartao:hover { border-color: #2a78d6; }
-  .topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .rotulo { font-size: 12px; font-weight: 600; color: #2a78d6; }
-  .topo a { font-size: 13px; color: #2a78d6; text-decoration: none; white-space: nowrap; }
-  .topo a:hover { text-decoration: underline; }
-  .cartao h2 { margin: 2px 0 2px; font-size: 16px; color: #0b0b0b; }
-  .cartao p { margin: 0 0 4px; font-size: 13px; }
-  .grafico { width: 100%; height: 300px; }
-  @media (max-width: 559px) { [data-vis=q4] .grafico { height: 380px; } }
-  .grafico .nsewdrag, .grafico .bars path, .grafico .point { cursor: pointer; }
-  .leg { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; white-space: nowrap; }
-  .leg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
-  footer { margin-top: 28px; font-size: 13px; color: #898781; }
-  footer a { color: #2a78d6; }
+  /* Painel de uma tela só: cabeçalho, números gerais e cinco gráficos em grade, sem rolagem. */
+  html, body { height: 100%; }
+  body { margin: 0; background: #f1f0ec; color: #52514e; font: 13px/1.4 Inter, Arial, sans-serif;
+         display: flex; flex-direction: column; }
+  main { flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 10px 12px 6px;
+         display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+  .topo { display: flex; gap: 16px; align-items: stretch; }
+  .apresentacao { flex: 1 1 auto; min-width: 0; background: white; border: 1px solid #e1e0d9; padding: 8px 14px; }
+  h1 { margin: 0 0 2px; font-size: 19px; color: #0b0b0b; }
+  .intro { margin: 0; font-size: 12.5px; }
+  .autores { margin: 3px 0 0; font-size: 11.5px; color: #898781; }
+  .kpis { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 118px); gap: 8px; }
+  .kpi { background: white; border: 1px solid #e1e0d9; padding: 8px 10px; display: flex; flex-direction: column;
+         justify-content: center; }
+  .kpi b { font-size: 24px; color: #0b0b0b; line-height: 1.1; font-weight: 600; }
+  .kpi span { font-size: 11.5px; }
+  .grade { display: grid; min-height: 0; gap: 10px;
+           grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .tile { background: white; border: 1px solid #e1e0d9; padding: 7px 10px 4px; display: flex; flex-direction: column;
+          min-width: 0; min-height: 0; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+  .tile:hover, .tile:focus-visible { border-color: #1094AB; box-shadow: 0 0 0 1px #1094AB; outline: none; }
+  .tile h2 { margin: 0; font-size: 13px; font-weight: 600; color: #0b0b0b; white-space: nowrap; overflow: hidden;
+             text-overflow: ellipsis; }
+  .tile h2 small { font-weight: 400; color: #898781; }
+  .tile .grafico { flex: 1 1 0; min-height: 0; overflow: hidden; }
+  /* a série de horários é o gráfico maior; os outros dividem o resto */
+  .tile[data-vis=q2] { grid-column: 1 / span 4; grid-row: 1; }
+  .tile[data-vis=q1] { grid-column: 5 / span 2; grid-row: 1; }
+  .tile[data-vis=q3] { grid-column: 1 / span 2; grid-row: 2; }
+  .tile[data-vis=q4] { grid-column: 3 / span 2; grid-row: 2; }
+  .tile[data-vis=q5] { grid-column: 5 / span 2; grid-row: 2; }
+  footer { font-size: 11.5px; color: #898781; }
+  footer a { color: #1094AB; }
+  @media (max-width: 900px), (max-height: 540px) {
+    main { display: block; }
+    .topo { flex-direction: column; margin-bottom: 10px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grade { display: flex; flex-direction: column; }
+    .tile .grafico { flex: none; height: 300px; }
+    footer { margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Grade do ICMC como rede</h1>
-  <p class="intro">A grade curricular dos cursos do ICMC-USP vista como uma rede de
-    pré-requisitos, turmas e docentes, com dados do JúpiterWeb coletados em 31/10/2026.
-    Cada painel abaixo resume uma visualização: passe o mouse para ver os valores e
-    clique para abrir a visualização completa.</p>
-  <p class="autores">SCC0252 Visualização Computacional (2026/2) · Letícia Raddatz Jönck,
-    Rodrigo Li e Victor Moreli dos Santos · Prof. Jean R. Ponciano</p>
-  <div class="kpis">
+  <div class="topo">
+    <section class="apresentacao">
+      <h1>Grade do ICMC como rede</h1>
+      <p class="intro">A grade curricular dos cursos do ICMC-USP vista como uma rede de
+        pré-requisitos, turmas e docentes, com dados do JúpiterWeb coletados em 31/10/2026.
+        Cada painel abaixo resume uma visualização: passe o mouse para ver os valores e
+        clique para abrir a visualização completa.</p>
+      <p class="autores">SCC0252 Visualização Computacional (2026/2) · Letícia Raddatz Jönck,
+        Rodrigo Li Chumpitaz e Victor Moreli dos Santos · Prof. Jean R. Ponciano</p>
+    </section>
+    <div class="kpis">
 __KPIS__
+    </div>
   </div>
-  <div class="painel">
-    <section class="cartao" data-vis="q1">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>As 5 reprovações que mais adiam disciplinas nos cursos da turma (oferta anual,
-        reprovação forte). <span class="leg"><i style="background:#2a78d6"></i>a formatura também atrasa</span></p>
+  <div class="grade">
+    <section class="tile" data-vis="q1" tabindex="0">
+      <h2>Reprovações que mais adiam disciplinas <small>· turquesa: atrasa a formatura</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q2">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Alunos em aula em cada hora do dia, em média nos seis dias de aula (segunda a sábado),
-        somando os matriculados de todas as turmas de 2026/2.</p>
+    <section class="tile" data-vis="q2" tabindex="0">
+      <h2>Alunos em aula por hora do dia <small>· média de segunda a sábado</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q3">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Disciplinas na grade de cada curso.
-        <span class="leg"><i style="background:#2a78d6"></i>obrigatórias</span>
-        <span class="leg"><i style="background:#a5c8f0"></i>optativas (eletivas e livres)</span></p>
+    <section class="tile" data-vis="q3" tabindex="0">
+      <h2>Obrigatórias e optativas na grade de cada curso</h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q4">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Docentes dos quatro departamentos do ICMC ligados pelas disciplinas que dividem (sem os isolados).</p>
+    <section class="tile" data-vis="q4" tabindex="0">
+      <h2>Rede de docentes do ICMC <small>· ligados por disciplinas em comum</small></h2>
       <div class="grafico"></div>
     </section>
-    <section class="cartao" data-vis="q5">
-      <div class="topo"><span class="rotulo"></span><a href="#">Ver mais detalhes →</a></div>
-      <h2></h2>
-      <p>Quantos % das obrigatórias do curso da linha existem no curso da coluna, pela mesma
-        sigla ou por conteúdo equivalente (semelhança de ementa de 0,6 ou mais).</p>
+    <section class="tile" data-vis="q5" tabindex="0">
+      <h2>Obrigatórias em comum entre cursos <small>· % da linha na coluna</small></h2>
       <div class="grafico"></div>
     </section>
   </div>
@@ -94,44 +98,43 @@ __KPIS__
 (function () {
 const D = __DADOS__;
 const COR = {tinta: "#0b0b0b", tinta2: "#52514e", muda: "#898781", grade: "#e1e0d9",
-             cinza: "#a9a8a0", azul: "#2a78d6", azulClaro: "#a5c8f0", fundo: "white"};
+             cinza: "#a9a8a0", turquesa: "#1094AB", dourado: "#FCB421", fundo: "white"};
 const VIS = Object.fromEntries(VISUALIZACOES.map((v) => [v.id, v]));
 const cfg = {displayModeBar: false, responsive: true};
-const base = {font: {family: "Inter, Arial, sans-serif", size: 12, color: COR.tinta2},
-              paper_bgcolor: COR.fundo, plot_bgcolor: COR.fundo, showlegend: false,
+const base = {font: {family: "Inter, Arial, sans-serif", size: 11, color: COR.tinta2},
+              paper_bgcolor: COR.fundo, plot_bgcolor: COR.fundo, showlegend: false, autosize: true,
               hoverlabel: {bgcolor: "white", bordercolor: COR.grade, font: {color: COR.tinta}}};
-const MAIS = "<br><i style='color:#2a78d6'>clique para ver mais detalhes</i>";
+const MAIS = "<br><i style='color:#1094AB'>clique para ver mais detalhes</i>";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const fmt = (n) => n.toLocaleString("pt-BR");
-
-// cabeçalho de cada cartão a partir da lista de visualizações do menu.js; clique leva à página
-const graficos = {};
-document.querySelectorAll(".cartao").forEach((c) => {
-  const v = VIS[c.dataset.vis];
-  c.querySelector(".rotulo").textContent = v.rotulo;
-  c.querySelector("h2").textContent = v.titulo;
-  c.querySelector(".topo a").href = v.arquivo;
-  graficos[v.id] = c.querySelector(".grafico");
-});
-const ir = (id) => () => { window.location.href = VIS[id].arquivo; };
 const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e legenda embaixo
+
+// cada mosaico leva à página da visualização (clique ou Enter)
+const graficos = {};
+document.querySelectorAll(".tile").forEach((t) => {
+  const v = VIS[t.dataset.vis];
+  t.title = `${v.rotulo}: ${v.titulo}`;
+  const ir = () => { window.location.href = v.arquivo; };
+  t.addEventListener("click", ir);
+  t.addEventListener("keydown", (e) => { if (e.key === "Enter") ir(); });
+  graficos[v.id] = t.querySelector(".grafico");
+});
 
 // Q1: barras ordenadas
 (function () {
   const r = [...D.q1].reverse();
   Plotly.newPlot(graficos.q1, [{
     type: "bar", orientation: "h", x: r.map((d) => d.adiadas),
-    y: r.map((d) => `<b>${d.s}</b><br>${d.curso}`),
-    marker: {color: r.map((d) => d.formatura > 0 ? COR.azul : COR.cinza)},
-    text: r.map((d) => estreito ? String(d.adiadas) + (d.formatura > 0 ? ` (+${d.formatura})` : "")
-      : `${d.adiadas} adiadas` + (d.formatura > 0 ? ` · formatura +${d.formatura}` : "")),
+    y: r.map((d) => `<b>${d.s}</b> · ${d.curso}`),
+    marker: {color: r.map((d) => d.formatura > 0 ? COR.turquesa : COR.cinza)},
+    text: r.map((d) => String(d.adiadas) + (d.formatura > 0 ? ` · formatura +${d.formatura}` : "")),
     textposition: "outside", cliponaxis: false, textfont: {color: COR.tinta2},
     customdata: r.map((d) => `<b>${d.s}</b> · ${esc(d.nome)}<br>${esc(d.curso)}, ${d.sem}º semestre<br>` +
       `reprovar adia ${d.adiadas} disciplinas · ` + (d.formatura > 0 ? `formatura atrasa ${d.formatura} semestre(s)` : "formatura não atrasa")),
     hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
-  }], {...base, margin: {l: 10, r: estreito ? 40 : 120, t: 6, b: 34}, bargap: 0.35,
-       xaxis: {title: {text: "disciplinas adiadas", font: {size: 11}}, gridcolor: COR.grade, zeroline: false, fixedrange: true},
-       yaxis: {fixedrange: true, ticksuffix: "  ", automargin: true}}, cfg);
+  }], {...base, margin: {l: 6, r: 70, t: 4, b: 26}, bargap: 0.3,
+       xaxis: {title: {text: "disciplinas adiadas", font: {size: 10}, standoff: 4}, gridcolor: COR.grade, zeroline: false,
+               fixedrange: true, automargin: true},
+       yaxis: {fixedrange: true, ticksuffix: " ", automargin: true}}, cfg);
 })();
 
 // Q2: alunos em aula a cada hora, média dos seis dias (segunda a sábado)
@@ -139,13 +142,13 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const H = D.q2.horas, nd = D.q2.dias.length;
   const media = H.map((_, i) => Math.round(D.q2.alunos.reduce((s, dia) => s + dia[i], 0) / nd));
   Plotly.newPlot(graficos.q2, [{type: "scatter", mode: "lines+markers", x: H, y: media,
-    line: {color: COR.azul, width: 2.5}, marker: {color: COR.azul, size: 6},
-    fill: "tozeroy", fillcolor: "rgba(42,120,214,0.15)",
+    line: {color: COR.turquesa, width: 2.5}, marker: {color: COR.turquesa, size: 5},
+    fill: "tozeroy", fillcolor: "rgba(16,148,171,0.15)",
     hovertemplate: "<b>%{x}h</b>: %{y:,} alunos em aula<br>média de segunda a sábado" + MAIS + "<extra></extra>"}],
-    {...base, margin: {l: 52, r: 10, t: 6, b: 34}, separators: ",.", hovermode: "closest",
-     xaxis: {tickvals: H, ticksuffix: "h", showgrid: false, zeroline: false, fixedrange: true},
-     yaxis: {title: {text: "alunos em aula (média)", font: {size: 11}}, gridcolor: COR.grade, zeroline: false,
-             fixedrange: true, tickformat: ",d", rangemode: "tozero"}}, cfg);
+    {...base, margin: {l: 6, r: 8, t: 6, b: 22}, separators: ",.", hovermode: "closest",
+     xaxis: {tickvals: H.filter((h) => h % 2 === 0), ticksuffix: "h", showgrid: false, zeroline: false, fixedrange: true},
+     yaxis: {gridcolor: COR.grade, zeroline: false, fixedrange: true, tickformat: ",d", rangemode: "tozero",
+             automargin: true}}, cfg);
 })();
 
 // Q3: barras empilhadas de obrigatórias e optativas por curso
@@ -153,15 +156,18 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const c = D.q3.cursos;
   const dica = (tipo, vs) => c.map((nome, i) => `<b>${esc(nome)}</b><br>${vs[i]} ${tipo} de ${D.q3.ob[i] + D.q3.op[i]} disciplinas`);
   Plotly.newPlot(graficos.q3, [
-    {type: "bar", orientation: "h", name: "obrigatórias", y: c, x: D.q3.ob, marker: {color: COR.azul},
-     text: D.q3.ob, textposition: "inside", insidetextanchor: "middle", textfont: {color: "white"},
+    {type: "bar", orientation: "h", name: "obrigatórias", y: c, x: D.q3.ob, marker: {color: COR.turquesa},
+     text: D.q3.ob, textposition: "inside", insidetextanchor: "middle", textangle: 0, textfont: {color: "white", size: 10},
      customdata: dica("obrigatórias", D.q3.ob), hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"},
-    {type: "bar", orientation: "h", name: "optativas", y: c, x: D.q3.op, marker: {color: COR.azulClaro},
-     text: D.q3.op, textposition: "inside", insidetextanchor: "middle", textfont: {color: COR.tinta},
+    {type: "bar", orientation: "h", name: "optativas", y: c, x: D.q3.op, marker: {color: COR.dourado},
+     text: D.q3.op, textposition: "inside", insidetextanchor: "middle", textangle: 0, textfont: {color: COR.tinta, size: 10},
      customdata: dica("optativas", D.q3.op), hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"},
-  ], {...base, barmode: "stack", bargap: 0.3, margin: {l: 10, r: 10, t: 6, b: 34},
-      xaxis: {title: {text: "disciplinas na grade", font: {size: 11}}, gridcolor: COR.grade, zeroline: false, fixedrange: true},
-      yaxis: {fixedrange: true, ticksuffix: "  ", automargin: true}}, cfg);
+  ], {...base, barmode: "stack", bargap: 0.25, showlegend: true,
+      legend: {orientation: "h", x: 1, xanchor: "right", y: 1, yanchor: "bottom", font: {size: 10},
+               traceorder: "normal", itemclick: false, itemdoubleclick: false},
+      margin: {l: 6, r: 8, t: 20, b: 18},
+      xaxis: {gridcolor: COR.grade, zeroline: false, fixedrange: true},
+      yaxis: {fixedrange: true, ticksuffix: " ", automargin: true, tickfont: {size: 10}}}, cfg);
 })();
 
 // Q4: rede dos docentes do ICMC (posições da visualização completa)
@@ -173,20 +179,19 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
                    line: {color: "#c9c8c0", width: 0.8}, showlegend: false}];
   Object.entries(R.grupos).forEach(([p, g]) => {
     const ns = R.nos.filter((n) => n.g === p);
-    traces.push({type: "scatter", mode: "markers", name: `<b>${p}</b><br>${g.nome.replace(" e ", " e<br>")}`, x: ns.map((n) => n.x), y: ns.map((n) => n.y),
-      marker: {color: g.cor, symbol: g.forma, size: ns.map((n) => 1.5 * (5 + 1.6 * Math.sqrt(n.k))), line: {color: "#52514e", width: 0.5}},
+    traces.push({type: "scatter", mode: "markers", name: `<b>${p}</b>`, x: ns.map((n) => n.x), y: ns.map((n) => n.y),
+      marker: {color: g.cor, symbol: g.forma, size: ns.map((n) => 6 + 1.8 * Math.sqrt(n.k)), line: {color: "#52514e", width: 0.5}},
       customdata: ns.map((n) => `<b>${esc(n.n)}</b><br>${p} · ${esc(g.nome)} · ${n.k} disciplinas`),
       hovertemplate: "%{customdata}" + MAIS + "<extra></extra>"});
   });
   Plotly.newPlot(graficos.q4, traces, {...base, showlegend: true, hovermode: "closest",
-    legend: estreito ? {orientation: "h", x: 0, y: -0.02, yanchor: "top", font: {size: 10}, itemclick: false, itemdoubleclick: false}
-      : {orientation: "v", x: 1, xanchor: "left", y: 0.5, yanchor: "middle", font: {size: 11},
-         itemclick: false, itemdoubleclick: false, tracegroupgap: 8},
-    margin: {l: 6, r: 6, t: 6, b: 6},
+    legend: {orientation: "h", x: 0.5, xanchor: "center", y: 0, yanchor: "top", font: {size: 10},
+             itemclick: false, itemdoubleclick: false},
+    margin: {l: 4, r: 4, t: 4, b: 4},
     xaxis: {visible: false, fixedrange: true}, yaxis: {visible: false, scaleanchor: "x", fixedrange: true}}, cfg);
 })();
 
-// Q5: matriz curso × curso (linha → coluna), com a mesma escala azul da visualização
+// Q5: matriz curso × curso (linha → coluna), com a mesma escala turquesa da visualização
 (function () {
   const M = D.q5, c = M.cursos;
   const z = M.celulas.map((l) => l.map((v) => (v ? Math.round(100 * v[2] / v[0]) : null)));
@@ -197,15 +202,17 @@ const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e l
   const shapes = c.map((_, i) => ({type: "rect", layer: "below", x0: i - 0.5, x1: i + 0.5, y0: i - 0.5, y1: i + 0.5,
     fillcolor: "#efeee8", line: {width: 0}}));
   Plotly.newPlot(graficos.q5, [{type: "heatmap", z, x: c, y: c, text: txt, texttemplate: "%{text}",
-    textfont: {size: estreito ? 9 : 11}, customdata: dica, hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
+    textfont: {size: 10}, customdata: dica, hovertemplate: "%{customdata}" + MAIS + "<extra></extra>",
     zmin: 0, zmax: 100, xgap: 2, ygap: 2, hoverongaps: false, showscale: false,
-    colorscale: [[0, "#eef3fa"], [0.5, "#6aa1d8"], [1, "#08306b"]]}],
-    {...base, shapes, margin: {l: 6, r: 6, t: 6, b: 6},
-     xaxis: {side: "top", tickangle: estreito ? -45 : 0, tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true},
+    colorscale: [[0, "#e3f4f7"], [0.5, "#4fb3c6"], [1, "#07505d"]]}],
+    {...base, shapes, margin: {l: 4, r: 4, t: 4, b: 4},
+     xaxis: {side: "top", tickangle: -35, tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true},
      yaxis: {autorange: "reversed", tickfont: {size: 10}, fixedrange: true, showgrid: false, automargin: true}}, cfg);
 })();
 
-Object.entries(graficos).forEach(([id, el]) => el.on("plotly_click", ir(id)));
+// redesenha cada gráfico quando o mosaico muda de tamanho (a grade se acomoda depois do primeiro desenho)
+const obs = new ResizeObserver((itens) => itens.forEach((i) => Plotly.Plots.resize(i.target)));
+Object.values(graficos).forEach((g) => obs.observe(g));
 })();
 </script>
 </body>
