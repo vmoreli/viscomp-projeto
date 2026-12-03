@@ -26,7 +26,7 @@ ESTILO = """
   body { margin: 0; background: #fcfcfb; display: flex; flex-direction: column; }
   main { flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 8px 14px 10px; display: flex; }
   main > .app { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 !important; }
-  .app input[type=checkbox], .app input[type=radio], .app input[type=range] { accent-color: #1094AB; }
+  .app input[type=checkbox], .app input[type=radio], .app input[type=range] { accent-color: #0D788A; }
 
   /* faixa de cima: título à esquerda, filtros e instruções ao lado */
   .app > .topo { flex: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 12px; }

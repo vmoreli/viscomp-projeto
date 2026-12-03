@@ -10,7 +10,7 @@
   body { margin: 0; background: #fcfcfb; display: flex; flex-direction: column; }
   main { flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 8px 14px 10px; display: flex; }
   main > .app { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 !important; }
-  .app input[type=checkbox], .app input[type=radio], .app input[type=range] { accent-color: #1094AB; }
+  .app input[type=checkbox], .app input[type=radio], .app input[type=range] { accent-color: #0D788A; }
 
   /* faixa de cima: título à esquerda, filtros e instruções ao lado */
   .app > .topo { flex: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 12px; }
@@ -62,7 +62,7 @@
   #q1_55f6f683 .grp button { font: inherit; font-size: 13px; padding: 4px 10px; border: 0;
                       background: white; color: #52514e; cursor: pointer; }
   #q1_55f6f683 .grp button + button { border-left: 1px solid #c3c2b7; }
-  #q1_55f6f683 .grp button.on { background: #1094AB; color: white; }
+  #q1_55f6f683 .grp button.on { background: #0D788A; color: white; }
   #q1_55f6f683 .resumo { margin: 10px 0 4px; font-size: 14px; color: #0b0b0b; }
   #q1_55f6f683 .paineis { display: flex; flex-wrap: wrap; gap: 12px; }
   #q1_55f6f683 .p1 { flex: 1 1 380px; min-width: 320px; }
@@ -179,7 +179,7 @@ const D = {"ordem": ["55041-0", "55090-0", "55051-4", "97001-0"], "cursos": {"55
 const root = document.getElementById("q1_55f6f683");
 
 const COR = {tinta: "#0b0b0b", tinta2: "#52514e", muda: "#898781", grade: "#e1e0d9",
-             cinza: "#c3c2b7", barra: "#a9a8a0", cinzaClaro: "#e6e5df", azul: "#1094AB",
+             cinza: "#c3c2b7", barra: "#a9a8a0", cinzaClaro: "#e6e5df", azul: "#1094AB", texto: "#0D788A",
              vermelho: "#d03b3b", laranja: "#ec835a", fundo: "#fcfcfb"};
 const st = {curso: D.ordem[0], oferta: "anual", forte: "forte", sel: null};
 const $ = (s) => root.querySelector(s);
@@ -242,8 +242,8 @@ function desenhaV1() {
     hoverinfo: "skip", cliponaxis: false, textposition: "outside",
     text: rev.map((r) => `${r.e}` +
       (r.a ? `   formatura +${r.a}` : "")),
-    // quem atrasa a formatura ganha o texto em turquesa, além da barra turquesa
-    textfont: {size: 11, color: rev.map((r) => (r.a > 0 ? COR.azul : COR.tinta2))},
+    // quem atrasa a formatura ganha o texto em turquesa escuro, além da barra turquesa
+    textfont: {size: 11, color: rev.map((r) => (r.a > 0 ? COR.texto : COR.tinta2))},
     marker: {color: rev.map((r) => (r.a > 0 ? COR.azul : COR.barra)),
              opacity: opacidades(), line: {color: COR.tinta, width: larguras()}}};
   const layout = {
@@ -326,7 +326,7 @@ function desenhaResumo() {
   const c = curso(), cen = cenario();
   $(".resumo").innerHTML = `<b>${c.nome}</b>: ${cen.n} obrigatórias · ` +
     `${cen.adiam} adiam outra disciplina se o aluno reprovar · ${cen.atrasam} atrasam a formatura` +
-    (cen.atrasam ? ` <span style="color:${COR.azul}">(${cen.impacto.filter((r) => r.a > 0)
+    (cen.atrasam ? ` <span style="color:${COR.texto}">(${cen.impacto.filter((r) => r.a > 0)
       .map((r) => r.s).join(", ")})</span>` : "");
 }
 

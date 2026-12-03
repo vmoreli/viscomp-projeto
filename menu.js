@@ -71,7 +71,7 @@ const VISUALIZACOES = [
     .menu-vis nav { display: flex; flex-wrap: wrap; gap: 4px; }
     .menu-vis nav a { padding: 4px 10px; border-radius: 4px; }
     .menu-vis nav a:hover { background: #efeee8; color: #0b0b0b; }
-    .menu-vis nav a[aria-current="page"] { background: #1094AB; color: white; }`;
+    .menu-vis nav a[aria-current="page"] { background: #0D788A; color: white; }`;
 
   function barra() {
     const estilo = document.createElement("style");
@@ -126,5 +126,28 @@ const VISUALIZACOES = [
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => { barra(); cartoes(); });
+  // Fonte Inter para todos, mesmo sem ela instalada: vem do Google Fonts. Se os
+  // gráficos foram desenhados antes de a fonte chegar, são redesenhados com ela,
+  // porque o Plotly mede os rótulos (margens, textos fora das barras) ao desenhar.
+  function fonte() {
+    const pre = document.createElement("link");
+    pre.rel = "preconnect";
+    pre.href = "https://fonts.gstatic.com";
+    pre.crossOrigin = "";
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap";
+    document.head.append(pre, css);
+  }
+  fonte();
+
+  function redesenharComFonte() {
+    if (!document.fonts || document.fonts.check("12px Inter")) return;  // já estava pronta
+    Promise.all([document.fonts.load("400 12px Inter"), document.fonts.load("600 12px Inter")]).then(() => {
+      if (!window.Plotly || !document.fonts.check("12px Inter")) return;
+      document.querySelectorAll(".js-plotly-plot").forEach((gd) => Plotly.redraw(gd));
+    }).catch(() => {});
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { barra(); cartoes(); redesenharComFonte(); });
 })();

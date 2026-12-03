@@ -27,7 +27,7 @@
            grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
   .tile { background: white; border: 1px solid #e1e0d9; padding: 7px 10px 4px; display: flex; flex-direction: column;
           min-width: 0; min-height: 0; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
-  .tile:hover, .tile:focus-visible { border-color: #1094AB; box-shadow: 0 0 0 1px #1094AB; outline: none; }
+  .tile:hover, .tile:focus-visible { border-color: #0D788A; box-shadow: 0 0 0 1px #0D788A; outline: none; }
   .tile h2 { margin: 0; font-size: 13px; font-weight: 600; color: #0b0b0b; white-space: nowrap; overflow: hidden;
              text-overflow: ellipsis; }
   .tile h2 small { font-weight: 400; color: #898781; }
@@ -39,7 +39,7 @@
   .tile[data-vis=q4] { grid-column: 3 / span 2; grid-row: 2; }
   .tile[data-vis=q5] { grid-column: 5 / span 2; grid-row: 2; }
   footer { font-size: 11.5px; color: #898781; }
-  footer a { color: #1094AB; }
+  footer a { color: #0D788A; }
   @media (max-width: 900px), (max-height: 540px) {
     main { display: block; }
     .topo { flex-direction: column; margin-bottom: 10px; }
@@ -107,7 +107,7 @@ const cfg = {displayModeBar: false, responsive: true};
 const base = {font: {family: "Inter, Arial, sans-serif", size: 11, color: COR.tinta2},
               paper_bgcolor: COR.fundo, plot_bgcolor: COR.fundo, showlegend: false, autosize: true,
               hoverlabel: {bgcolor: "white", bordercolor: COR.grade, font: {color: COR.tinta}}};
-const MAIS = "<br><i style='color:#1094AB'>clique para ver mais detalhes</i>";
+const MAIS = "<br><i style='color:#0D788A'>clique para ver mais detalhes</i>";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const estreito = window.innerWidth < 560;   // celular: rótulos mais curtos e legenda embaixo
 
